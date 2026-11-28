@@ -301,7 +301,7 @@ def write_report(cfg: AppConfig, hydro: dict, s2: dict, osm: dict) -> pathlib.Pa
               f"- patches verified: **{s2['patches']}** across **{s2['scenes']}** scenes",
               f"- scene-level split (train/val/test): **{s2['split_counts']}**",
               f"- mean cloud fraction in patches: **{s2['cloud_mean']:.1%}**",
-              f"- mean water-reference fraction (SCL=6): **{s2['water_ref_mean']:.1%}", "",
+              f"- mean water-reference fraction (SCL=6): **{s2['water_ref_mean']:.1%}**", "",
               "## OSM road network (API 0.6)",
               "",
               f"- nodes ingested: **{osm['nodes_in']}** (duplicates dropped: {osm['duplicate_nodes_dropped']})",
