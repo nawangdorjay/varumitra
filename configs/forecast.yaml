@@ -1,0 +1,21 @@
+# Experiment config — the trainer reads this so runs are reproducible.
+model:
+  name: FloodLSTM
+  hidden: 64
+  layers: 2
+  lookback_days: 30
+  horizon_h: 72
+  step_h: 6
+data:
+  table: data/clean/series_station_day.parquet
+  split: chronological        # train<=2023, val=2024, test>=2025
+  norm_stats_from: train      # no leakage
+train:
+  epochs: 40
+  batch: 512
+  lr: 1.0e-3
+  loss: HuberLoss(delta=1)
+  seed: 42
+eval:
+  danger_level: p90_of_station_history
+  metrics: [peak_MAE, CSI, FAR]

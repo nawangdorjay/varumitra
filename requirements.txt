@@ -1,0 +1,18 @@
+# VaruMitra pinned dependencies (CPU-runnable capstone build)
+torch>=2.0
+torchvision
+numpy>=1.24
+pandas>=2.0
+pyarrow
+requests
+rasterio
+pyproj
+scikit-learn
+matplotlib
+fastapi
+uvicorn
+python-multipart
+pydantic
+openpyxl
+python-pptx
+python-docx

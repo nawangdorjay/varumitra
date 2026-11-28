@@ -1,0 +1,19 @@
+# Experiment config — the trainer reads this so runs are reproducible.
+model:
+  name: FloodUNet
+  encoder: resnet18
+  pretrained: true
+  channels: [B04, B03, B02, B08]   # indices [3,2,1,7] in WorldFloods v2
+  loss: dice_plus_bce
+data:
+  chips_index: data/clean/worldfloods_chips.csv
+  tile: 512
+  hold_out: India events (EMSR357)       # sample protocol
+train:
+  epochs: 20
+  batch_tiles: 2
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  augments: flip, vflip]
+eval:
+  metric: IoU on India hold-out

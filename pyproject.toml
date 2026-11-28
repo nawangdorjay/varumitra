@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "varumitra"
+version = "1.0.0"
+description = "VaruMitra - flood intelligence and response companion for a climate-vulnerable Indian district"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "requests>=2.31",
+    "PyYAML>=6.0",
+    "rasterio>=1.3",
+    "shapely>=2.0",
+    "networkx>=3.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "torch>=2.2",
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.1"]
+
+[project.scripts]
+varumitra-collect = "varumitra.data.cli:main"
+varumitra-clean = "varumitra.data.clean_and_format:main"
+varumitra-train-segmentation = "varumitra.models.train_segmentation:main"
+varumitra-train-forecast = "varumitra.models.train_forecast:main"
+varumitra-evaluate = "varumitra.models.evaluate:main"
+varumitra-serve = "varumitra.serve.api:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
