@@ -1,0 +1,7 @@
+# VaruMitra — keep the repo to code + docs; data and artifacts stay local
+__pycache__/
+*.pyc
+.env
+ml_data/
+data/raw/
+.ipynb_checkpoints/
