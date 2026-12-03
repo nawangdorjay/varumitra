@@ -1,6 +1,6 @@
 # VaruMitra — Flood Intelligence Companion for Rural India
 
-**Team:** `<Team Name>` · **Course:** Samsung Innovation Campus — AI Course · **Capstone:** 2025-26
+**Team:** `<Team Nawang Dorjay>` · **Course:** Samsung Innovation Campus — AI Course · **Capstone:** 2025-26
 
 > **VaruMitra** (Sanskrit: *Varuṣa* rain/flood + *Mitra* friend) is an end-to-end AI system
 > that watches rivers, sees floods from space, speaks local languages, and routes families
