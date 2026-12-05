@@ -41,9 +41,10 @@ def test_census_dhemaji_present():
 def test_router_meets_latency_budget():
     from src.routing.shelter_router import (
         build_graph_from_osm, load_shelters, route_village_to_shelter,
+        find_osm_extract,
     )
 
-    osm = next((REPO / "data/raw/osm").rglob("dhemaji_all.json"), None)
+    osm = find_osm_extract(REPO / "data" / "raw")
     if osm is None:
         pytest.skip("raw OSM extract not present; run `make data` first")
 

@@ -33,7 +33,7 @@ from pydantic import BaseModel, Field
 
 from src.routing.shelter_router import (
     build_graph_from_osm, load_shelters, route_village_to_shelter,
-    flood_nodes_from_polygon,
+    flood_nodes_from_polygon, find_osm_extract,
 )
 from src.voice.voice_agent import process_voice_note
 from src.models.lstm_forecast import (
@@ -107,7 +107,7 @@ def get_forecaster():
 
 def get_graph():
     if "graph" not in _CACHE:
-        osm_file = next((RAW / "osm").rglob("dhemaji_all.json"), None)
+        osm_file = find_osm_extract(RAW)
         if osm_file:
             _CACHE["graph"] = build_graph_from_osm(osm_file)
     return _CACHE.get("graph")

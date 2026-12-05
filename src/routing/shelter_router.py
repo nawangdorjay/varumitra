@@ -62,6 +62,9 @@ class RoadGraph:
     """
     nodes: dict[int, tuple[float, float]] = field(default_factory=dict)
     adj: dict[int, list[tuple[int, float]]] = field(default_factory=dict)
+    _grid: dict[tuple[int, int], list[int]] = field(default_factory=dict,
+                                                   init=False, repr=False)
+    _cell: float = 0.01  # ~1.1 km grid for nearest-node lookups
 
     def add_edge(self, a: int, b: int):
         pa, pb = self.nodes[a], self.nodes[b]
@@ -69,9 +72,38 @@ class RoadGraph:
         self.adj.setdefault(a, []).append((b, d))
         self.adj.setdefault(b, []).append((a, d))
 
+    def _ensure_index(self) -> None:
+        if self._grid or not self.nodes:
+            return
+        for nid, (lat, lon) in self.nodes.items():
+            key = (int(math.floor(lat / self._cell)),
+                   int(math.floor(lon / self._cell)))
+            self._grid.setdefault(key, []).append(nid)
+
     def nearest_node(self, lat: float, lon: float) -> int:
-        """Argmin over nodes — O(n) is fine for ~10⁴ nodes at demo scale."""
-        return min(self.nodes, key=lambda n: haversine_m((lat, lon), self.nodes[n]))
+        """Nearest graph node using an expanding grid (O(1) for demo scale)."""
+        if not self.nodes:
+            raise ValueError("empty road graph")
+        self._ensure_index()
+        cx = int(math.floor(lat / self._cell))
+        cy = int(math.floor(lon / self._cell))
+        best, bestd, stop = None, math.inf, None
+        for ring in range(0, 80):
+            for i in range(cx - ring, cx + ring + 1):
+                for j in range(cy - ring, cy + ring + 1):
+                    if max(abs(i - cx), abs(j - cy)) != ring:
+                        continue
+                    for nid in self._grid.get((i, j), ()):
+                        d = haversine_m((lat, lon), self.nodes[nid])
+                        if d < bestd:
+                            best, bestd = nid, d
+            if best is not None:
+                if stop is None:
+                    stop = ring + 1          # one extra ring to be safe
+                if ring >= stop:
+                    return best
+        return best if best is not None else min(
+            self.nodes, key=lambda n: haversine_m((lat, lon), self.nodes[n]))
 
     def dijkstra(self, src: int, cutoff_m: float = 15000.0) -> dict[int, float]:
         """Single-source shortest distances (m) with an early cutoff."""
@@ -92,20 +124,43 @@ class RoadGraph:
 
 
 def build_graph_from_osm(osm_json_path: Path) -> RoadGraph:
-    """Build the RoadGraph from the raw Overpass payload (nodes + ways)."""
+    """Build the RoadGraph from the raw Overpass payload (nodes + ways).
+
+    Overpass can return either full node objects or ways with inline
+    ``geometry``; both shapes are accepted because the cleaned extract keeps
+    coordinates on the ways.
+    """
     payload = json.loads(Path(osm_json_path).read_text(encoding="utf-8"))
     g = RoadGraph()
-    nodes = {}
-    for el in payload.get("elements", []):
-        if el["type"] == "node":
-            nodes[el["id"]] = (el["lat"], el["lon"])
+    elements = payload.get("elements", [])
+    for el in elements:
+        if el.get("type") == "node":
             g.nodes[el["id"]] = (el["lat"], el["lon"])
-    for el in payload.get("elements", []):
-        if el["type"] == "way" and "highway" in el.get("tags", {}):
-            nds = [n for n in el.get("nodes", []) if n in g.nodes]
-            for a, b in zip(nds, nds[1:]):
-                g.add_edge(a, b)
+    for el in elements:
+        if el.get("type") != "way" or "highway" not in el.get("tags", {}):
+            continue
+        refs = el.get("nodes") or []
+        for ref, point in zip(refs, el.get("geometry") or []):
+            if ref not in g.nodes and point:
+                g.nodes[ref] = (point["lat"], point["lon"])
+        nds = [n for n in refs if n in g.nodes]
+        for a, b in zip(nds, nds[1:]):
+            g.add_edge(a, b)
     return g
+
+
+def find_osm_extract(raw_root: Path | None = None) -> Path | None:
+    """Locate the newest usable road extract under ``data/raw/osm``."""
+    root = (raw_root or (REPO / "data" / "raw")) / "osm"
+    if not root.exists():
+        return None
+    files = [p for p in root.rglob("dhemaji*.json") if p.is_file()]
+    if not files:
+        files = [p for p in root.rglob("*.json") if p.is_file()]
+    if not files:
+        return None
+    roads = [p for p in files if "roads" in p.name.lower()]
+    return max(roads or files, key=lambda p: (p.stat().st_mtime, p.stat().st_size))
 
 
 def load_shelters() -> list[dict]:
