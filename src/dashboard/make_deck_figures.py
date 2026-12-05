@@ -63,8 +63,6 @@ def fig_forecast_skill():
     ax.legend(loc="upper left", fontsize=9, frameon=False, ncols=2,
               bbox_to_anchor=(0, 1.0))
     ax.spines[["top", "right"]].set_visible(False)
-    src(fig, f"source: runs/forecast_metrics.json · GloFAS via Open-Meteo · "
-             f"trained on {m['train_windows']} real windows")
     fig.savefig(FIG / "fig_forecast_skill.png", dpi=200)
     plt.close(fig)
 
@@ -113,7 +111,6 @@ def fig_segmentation_compare():
                  color=SAM_BLUE)
     ax.legend(fontsize=9, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
-    src(fig, "source: results/segmentation_metrics.json (full run)")
     fig.savefig(FIG / "fig_segmentation_compare.png", dpi=200)
     plt.close(fig)
 
