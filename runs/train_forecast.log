@@ -1,0 +1,131 @@
+stations: ['Bagmati_Muzaffarpur', 'Brahmaputra_Tezpur', 'Gandak_Bettiah', 'Ganga_Patna', 'Jiadhal_Dhemaji', 'Siang_Pasighat', 'Subansiri']
+windows: 27881, x (27881, 30, 4), y (27881, 12)
+train 20454 · val 2562 · test 4865
+epoch 01 train-loss 0.2710 val-loss 0.1025
+epoch 02 train-loss 0.0646 val-loss 0.0420
+epoch 03 train-loss 0.0422 val-loss 0.0342
+epoch 04 train-loss 0.0382 val-loss 0.0330
+epoch 05 train-loss 0.0356 val-loss 0.0309
+epoch 06 train-loss 0.0332 val-loss 0.0304
+epoch 07 train-loss 0.0318 val-loss 0.0293
+epoch 08 train-loss 0.0308 val-loss 0.0294
+epoch 09 train-loss 0.0300 val-loss 0.0292
+epoch 10 train-loss 0.0294 val-loss 0.0290
+epoch 11 train-loss 0.0292 val-loss 0.0290
+epoch 12 train-loss 0.0284 val-loss 0.0295
+epoch 13 train-loss 0.0288 val-loss 0.0292
+epoch 14 train-loss 0.0283 val-loss 0.0293
+epoch 15 train-loss 0.0278 val-loss 0.0295
+epoch 16 train-loss 0.0276 val-loss 0.0287
+epoch 17 train-loss 0.0269 val-loss 0.0290
+epoch 18 train-loss 0.0271 val-loss 0.0291
+epoch 19 train-loss 0.0267 val-loss 0.0291
+epoch 20 train-loss 0.0265 val-loss 0.0291
+epoch 21 train-loss 0.0264 val-loss 0.0288
+epoch 22 train-loss 0.0262 val-loss 0.0284
+epoch 23 train-loss 0.0259 val-loss 0.0299
+epoch 24 train-loss 0.0261 val-loss 0.0290
+epoch 25 train-loss 0.0258 val-loss 0.0291
+epoch 26 train-loss 0.0259 val-loss 0.0291
+epoch 27 train-loss 0.0257 val-loss 0.0287
+epoch 28 train-loss 0.0253 val-loss 0.0293
+epoch 29 train-loss 0.0255 val-loss 0.0290
+epoch 30 train-loss 0.0250 val-loss 0.0289
+epoch 31 train-loss 0.0250 val-loss 0.0287
+epoch 32 train-loss 0.0250 val-loss 0.0291
+epoch 33 train-loss 0.0246 val-loss 0.0295
+epoch 34 train-loss 0.0249 val-loss 0.0288
+epoch 35 train-loss 0.0246 val-loss 0.0287
+epoch 36 train-loss 0.0242 val-loss 0.0298
+epoch 37 train-loss 0.0241 val-loss 0.0294
+epoch 38 train-loss 0.0241 val-loss 0.0298
+epoch 39 train-loss 0.0237 val-loss 0.0299
+epoch 40 train-loss 0.0238 val-loss 0.0291
+
+{
+  "model": "FloodLSTM (2x64, lookback 30d, horizon 72h@6h)",
+  "train_windows": 20454,
+  "test_windows": 4865,
+  "protocol": "chronological: train<=2023, val=2024, test=2025-26; per-station norm stats from train only",
+  "stations": [
+    {
+      "station": "Bagmati_Muzaffarpur",
+      "danger_level_m3s": 394.4,
+      "peak_MAE_m3s": 32.3,
+      "persistence_peak_MAE_m3s": 33.7,
+      "hits": 39,
+      "false_alarms": 2,
+      "misses": 13,
+      "CSI": 0.722,
+      "FAR": 0.049
+    },
+    {
+      "station": "Brahmaputra_Tezpur",
+      "danger_level_m3s": 24265.1,
+      "peak_MAE_m3s": 1075.8,
+      "persistence_peak_MAE_m3s": 1221.7,
+      "hits": 37,
+      "false_alarms": 8,
+      "misses": 7,
+      "CSI": 0.712,
+      "FAR": 0.178
+    },
+    {
+      "station": "Gandak_Bettiah",
+      "danger_level_m3s": 5488.1,
+      "peak_MAE_m3s": 175.0,
+      "persistence_peak_MAE_m3s": 185.2,
+      "hits": 37,
+      "false_alarms": 5,
+      "misses": 19,
+      "CSI": 0.607,
+      "FAR": 0.119
+    },
+    {
+      "station": "Ganga_Patna",
+      "danger_level_m3s": 31368.0,
+      "peak_MAE_m3s": 755.4,
+      "persistence_peak_MAE_m3s": 777.3,
+      "hits": 114,
+      "false_alarms": 2,
+      "misses": 5,
+      "CSI": 0.942,
+      "FAR": 0.017
+    },
+    {
+      "station": "Jiadhal_Dhemaji",
+      "danger_level_m3s": 89.4,
+      "peak_MAE_m3s": 10.2,
+      "persistence_peak_MAE_m3s": 11.1,
+      "hits": 44,
+      "false_alarms": 19,
+      "misses": 46,
+      "CSI": 0.404,
+      "FAR": 0.302
+    },
+    {
+      "station": "Siang_Pasighat",
+      "danger_level_m3s": 9288.7,
+      "peak_MAE_m3s": 345.8,
+      "persistence_peak_MAE_m3s": 421.8,
+      "hits": 37,
+      "false_alarms": 4,
+      "misses": 7,
+      "CSI": 0.771,
+      "FAR": 0.098
+    },
+    {
+      "station": "Subansiri",
+      "danger_level_m3s": 3621.4,
+      "peak_MAE_m3s": 148.1,
+      "persistence_peak_MAE_m3s": 180.8,
+      "hits": 26,
+      "false_alarms": 11,
+      "misses": 8,
+      "CSI": 0.578,
+      "FAR": 0.297
+    }
+  ],
+  "trained_at": "2026-11-28T05:57:46.765597"
+}
+checkpoint → /home/z/my-project/varumitra/runs/forecast_lstm.pt

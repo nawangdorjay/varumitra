@@ -1,0 +1,13 @@
+{
+  "run_at": "2026-12-05T22:42:26",
+  "outputs": [
+    "district_census.parquet",
+    "qc_report.csv",
+    "roads_count.json",
+    "series_station_day.parquet",
+    "shelters.geojson",
+    "villages.geojson",
+    "worldfloods_chips.csv"
+  ],
+  "qc_rows": 0
+}

@@ -1,0 +1,86 @@
+{
+  "model": "FloodLSTM (2x64, lookback 30d, horizon 72h@6h)",
+  "train_windows": 20454,
+  "test_windows": 4865,
+  "protocol": "chronological: train<=2023, val=2024, test=2025-26; per-station norm stats from train only",
+  "stations": [
+    {
+      "station": "Bagmati_Muzaffarpur",
+      "danger_level_m3s": 394.4,
+      "peak_MAE_m3s": 32.3,
+      "persistence_peak_MAE_m3s": 33.7,
+      "hits": 39,
+      "false_alarms": 2,
+      "misses": 13,
+      "CSI": 0.722,
+      "FAR": 0.049
+    },
+    {
+      "station": "Brahmaputra_Tezpur",
+      "danger_level_m3s": 24265.1,
+      "peak_MAE_m3s": 1075.8,
+      "persistence_peak_MAE_m3s": 1221.7,
+      "hits": 37,
+      "false_alarms": 8,
+      "misses": 7,
+      "CSI": 0.712,
+      "FAR": 0.178
+    },
+    {
+      "station": "Gandak_Bettiah",
+      "danger_level_m3s": 5488.1,
+      "peak_MAE_m3s": 175.0,
+      "persistence_peak_MAE_m3s": 185.2,
+      "hits": 37,
+      "false_alarms": 5,
+      "misses": 19,
+      "CSI": 0.607,
+      "FAR": 0.119
+    },
+    {
+      "station": "Ganga_Patna",
+      "danger_level_m3s": 31368.0,
+      "peak_MAE_m3s": 755.4,
+      "persistence_peak_MAE_m3s": 777.3,
+      "hits": 114,
+      "false_alarms": 2,
+      "misses": 5,
+      "CSI": 0.942,
+      "FAR": 0.017
+    },
+    {
+      "station": "Jiadhal_Dhemaji",
+      "danger_level_m3s": 89.4,
+      "peak_MAE_m3s": 10.2,
+      "persistence_peak_MAE_m3s": 11.1,
+      "hits": 44,
+      "false_alarms": 19,
+      "misses": 46,
+      "CSI": 0.404,
+      "FAR": 0.302
+    },
+    {
+      "station": "Siang_Pasighat",
+      "danger_level_m3s": 9288.7,
+      "peak_MAE_m3s": 345.8,
+      "persistence_peak_MAE_m3s": 421.8,
+      "hits": 37,
+      "false_alarms": 4,
+      "misses": 7,
+      "CSI": 0.771,
+      "FAR": 0.098
+    },
+    {
+      "station": "Subansiri",
+      "danger_level_m3s": 3621.4,
+      "peak_MAE_m3s": 148.1,
+      "persistence_peak_MAE_m3s": 180.8,
+      "hits": 26,
+      "false_alarms": 11,
+      "misses": 8,
+      "CSI": 0.578,
+      "FAR": 0.297
+    }
+  ],
+  "trained_at": "2026-12-05T19:31:23.252143"
+}

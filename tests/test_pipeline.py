@@ -6,7 +6,7 @@ Each test doubles as documentation of the data contract:
   · OSM graph routes a village to a shelter under 5 s (the proposal's
     latency budget);
   · voice pipeline produces a ticket with language + intents + village;
-  · API health endpoint responds (skips if server not running).
+  · forecast metrics exist once training has run.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 CLEAN = REPO / "data" / "clean"
@@ -42,7 +43,10 @@ def test_router_meets_latency_budget():
         build_graph_from_osm, load_shelters, route_village_to_shelter,
     )
 
-    osm = next((REPO / "data/raw/osm").rglob("dhemaji_all.json"))
+    osm = next((REPO / "data/raw/osm").rglob("dhemaji_all.json"), None)
+    if osm is None:
+        pytest.skip("raw OSM extract not present; run `make data` first")
+
     graph = build_graph_from_osm(osm)
     shelters = load_shelters()
     # Dhemaji town coordinates
@@ -78,6 +82,6 @@ def test_forecast_metrics_exist():
     mf = REPO / "runs" / "forecast_metrics.json"
     if not mf.exists():                       # training not run yet
         return
-    m = json.loads(mf.read_text())
+    m = json.loads(mf.read_text(encoding="utf-8"))
     assert len(m["stations"]) == 7
     assert all("CSI" in s for s in m["stations"])

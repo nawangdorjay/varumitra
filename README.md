@@ -1,142 +1,170 @@
 # VaruMitra — Flood Intelligence Companion for Rural India
 
-**Team:** `<Team Nawang Dorjay>` · **Course:** Samsung Innovation Campus — AI Course · **Capstone:** 2025-26
+**Team:** Nawang Dorjay · **Course:** Samsung Innovation Campus — AI Course · **Capstone:** 2025-26
+**District focus:** Dhemaji, Assam (Brahmaputra and Jiadhal basins)
 
-> **VaruMitra** (Sanskrit: *Varuṣa* rain/flood + *Mitra* friend) is an end-to-end AI system
-> that watches rivers, sees floods from space, speaks local languages, and routes families
-> to safety — for the 4.6 crore Indians exposed to recurring riverine floods.
+VaruMitra (Sanskrit: *varṣa* — rain/flood, *mitra* — friend) is an offline-first flood
+intelligence companion for rural India. It watches river levels, maps flood extent from
+open satellite imagery, speaks Hindi, Assamese and Bhojpuri, and routes families to the
+nearest safe shelter — all on a single laptop with a local FastAPI service.
 
 ---
 
-## 1. Why this project can win the SIC capstone
+## 1. What it does
 
-| Evaluation Sheet section (official rubric) | How VaruMitra scores |
+| Capability | Implementation |
 |---|---|
-| **IDEA /10** — creativity, differentiation, public interest, real demand | Flood response for Assam/Bihar is a real, high-stakes national problem; no competing student project combines satellite segmentation + forecasting + Indic voice + routing in one closed loop |
-| **APPLICATION /30** — tool usage, class methods, own research | CNN segmentation (CNN module of the AI course), LSTM sequence modelling (RNN module), classical ML baselines, self-researched open data stack (Sentinel-2 WorldFloods, IMD, CWC/GloFAS discharge, OpenStreetMap, Census) |
-| **RESULT /30** — performance, practicality, visualisation, SW maturity | Trained on **real public data**, live dashboard, WhatsApp-style voice UX, measurable targets (IoU, CSI, latency) reported per release |
-| **PROJECT MANAGEMENT /10** | 20-day WBS Gantt in the official workbook, even 3-person role split |
-| **PRESENTATION & REPORT /20** | Report follows the official Final Report template; deck reuses the official SIC slide master |
+| **Flood eye** | Attention U-Net with deep supervision on Sentinel-2 L2A; per-pixel water mask and per-village flood extent |
+| **72-hour river brain** | Encoder–decoder LSTM fusing rainfall (NASA POWER / ERA5, with an IMD adapter) and discharge (GloFAS via Open-Meteo); P(crossing danger level) for 24/48/72 h |
+| **Voice companion** | WhatsApp-style voice notes in Hindi / Assamese / Bhojpuri: warnings out, damage reports in (transcript → language → intents → geo-tagged ticket) |
+| **Safe-route router** | Flood-mask-aware A* over OpenStreetMap; nearest open shelter with a dry-path check per segment |
+| **District dashboard** | Affected villages, population and livestock exposure (Census 2011 + LGD), damage-ticket map, one-glance situation report |
 
----
-
-## 2. The five capabilities (product scope)
-
-1. **Flood eye** — U-Net (ResNet-18/EfficientNet-B0 encoder) semantic segmentation of
-   Sentinel-2 imagery → per-pixel water mask, per-village flood extent.
-2. **72-hour river brain** — LSTM that fuses rainfall (IMD gridded / Open-Meteo ERA5)
-   with river discharge (CWC gauges / GloFAS reanalysis) → probability of crossing
-   danger level in the next 72 h, refreshed daily.
-3. **Voice companion** — WhatsApp-style voice notes in Hindi / Assamese / Bhojpuri:
-   warnings out, damage reports in (transcription → intent → geo-tagged ticket).
-4. **Safe-route router** — flood-mask-aware routing over OpenStreetMap networks to the
-   nearest open shelter (dry-path check per segment).
-5. **District dashboard** — affected villages, population/livestock exposure (Census
-   2011 + LGD), crop-damage ticket map, one-glance situation report.
-
-## 3. State-of-the-art architecture
+## 2. Architecture
 
 ```
-┌────────────────────────────── SOURCES (all open) ──────────────────────────────┐
-│ Sentinel-2 (WorldFloods 509 events) │ IMD grid rainfall │ CWC/GloFAS discharge │
-│ OpenStreetMap (roads/shelters)       │ Census 2011 + LGD villages               │
-└──────┬───────────────┬──────────────┴────────┬──────────────┬──────────────────┘
-       │ collect/      │ clean/                 │              │
-       ▼               ▼                        ▼              ▼
-┌───────────────────────── 1 · DATA PLANE ───────────────────────────────────────┐
-│ download_*.py  →  data/raw  →  clean_data.py  →  data/clean (+ manifests.json)  │
-│ (idempotent fetchers)      (validation · CRS unification · resampling · QC)     │
-└──────┬──────────────────────────────────────────────────────────────────────────┘
-       │
-┌──────▼──────────────────────── 2 · ML PLANE ──────────────────────────────────┐
-│ unet_segmentation.py (torch)     lstm_forecast.py (torch)                      │
-│   • pre-trained encoder             • rainfall+discharge fusion                 │
-│   • IoU/PR/AUC tracked              • CSI/FAR tracked, 72h horizon              │
-│ train_segmentation.py / train_forecast.py → runs/ (metrics.json, ckpts)         │
-└──────┬──────────────────────────────────────────────────────────────────────────┘
-       │
-┌──────▼────────────────────── 3 · SERVICE PLANE ────────────────────────────────┐
-│ serving/api.py (FastAPI):  /segment  /forecast  /route  /report-voice           │
-│ voice_agent.py (STT→intent→ticket)   shelter_router.py (networkx A*)            │
-└──────┬──────────────────────────────────────────────────────────────────────────┘
-       │
-┌──────▼────────────────────── 4 · EXPERIENCE PLANE ─────────────────────────────┐
-│ dashboard/ (district situation room)  │  WhatsApp voice flow (user phone)       │
-└─────────────────────────────────────────────────────────────────────────────────┘
+ SOURCES (all open)
+ Sentinel-2 (WorldFloods / L2A) · NASA POWER & ERA5 rainfall · GloFAS discharge
+ OpenStreetMap roads & shelters · Census 2011 + LGD villages
+        │
+        ▼
+ 1 · DATA PLANE      src/collect/*  →  data/raw  →  src/clean/clean_data.py
+                     validation · CRS unification · resampling · QC report
+        │
+        ▼
+ 2 · ML PLANE        src/models/unet_segmentation.py · src/models/lstm_forecast.py
+                     train_forecast.py / train_segmentation.py  →  runs/
+        │
+        ▼
+ 3 · SERVICE PLANE   src/serving/api.py (FastAPI): /segment /forecast /route
+                     /report-voice /dashboard
+        │
+        ▼
+ 4 · EXPERIENCE      dashboard/ (situation room, PWA, offline cache)
+                     WhatsApp-style voice flow on the user's phone
 ```
 
-**Design principles**
-- **Data contracts first** — every file entering `data/clean` passes a schema check and
-  lands a row in `data/clean/manifests.json` (traceability for the report's §2.1 Data
-  Acquisition and §3.1 Data Preprocessing).
-- **One model, one module** — each model owns its data pipeline, metric set and
-  checkpoint; training scripts are reproducible via `configs/*.yaml`.
-- **Fail-safe everywhere** — the API degrades gracefully (forecast unavailable →
-  still serve latest segmentation; router offline → nearest-shelter straight line).
-- **Human-in-the-loop** — every model output that decides movement of people carries
-  confidence + disclaimer + a human "verify" flag in the dashboard.
+Design rules: validated data contracts with a manifest per ingest, one model per module,
+graceful degradation in the API (forecast unavailable → still serve segmentation), and a
+human "verify" flag on every output that moves people.
 
-## 4. Repository layout
+## 3. Repository layout
 
 ```
 varumitra/
-├── README.md                  ← you are here
-├── requirements.txt          ← pinned dependencies
-├── configs/                  ← experiment & pipeline configs (YAML)
-├── docs/                     ← ARCHITECTURE.md, DATA_DICTIONARY.md
+├── configs/            experiment and pipeline configs (YAML)
+├── dashboard/          district situation room (HTML/CSS/JS, PWA, offline cache)
 ├── data/
-│   ├── raw/                  ← exactly what the fetchers downloaded (immutable)
-│   ├── clean/                ← validated, harmonised outputs + manifests.json
-│   └── indices/              ← split files (train/val/test event ids)
+│   ├── clean/          validated outputs + manifests.json (committed: ~0.5 MB)
+│   ├── indices/        train/val/test split files
+│   └── raw/            fetcher output (git-ignored, reproducible)
+├── docs/               ARCHITECTURE.md, EVALUATION.md
+├── figures/            report and deck figures generated from results
+├── results/            final metrics per capability (JSON)
+├── runs/               training logs, checkpoints, metrics
 ├── src/
-│   ├── collect/              ← download_worldfloods / imd / discharge / osm / census
-│   ├── clean/                ← clean_data.py  (THE automated cleaning pipeline)
-│   ├── models/               ← unet_segmentation.py, lstm_forecast.py (+ trainers)
-│   ├── routing/              ← shelter_router.py (OSM + flood mask aware routing)
-│   ├── voice/                ← voice_agent.py (STT, intent, damage tickets)
-│   ├── serving/              ← api.py (FastAPI) one service for all capabilities
-│   └── dashboard/             ← demo assets (also used for the demo video)
-├── tests/                    ← smoke tests that run end-to-end in CI
-└── runs/                     ← metrics.json, checkpoints, figures from real runs
+│   ├── collect/        NASA POWER, GloFAS, IMD, OSM, Sentinel-2, Census, WorldFloods
+│   ├── clean/          cleaning, QC and manifest pipeline
+│   ├── models/         U-Net segmentation, LSTM forecaster, trainers, metrics
+│   ├── routing/        OSM graph + flood-aware shelter routing
+│   ├── serving/        single FastAPI service
+│   ├── voice/          STT boundary, intent scoring, damage tickets
+│   └── dashboard/      scripts that build the report, deck, SRS and handbook
+├── tests/              end-to-end contract tests
+├── requirements.txt
+└── run_demo.bat        Windows one-click demo (QC + API + dashboard)
 ```
 
-## 5. Quickstart
+## 4. Results (held-out real data)
+
+| Task | Metric | Value |
+|---|---|---|
+| Segmentation (15 scenes, 60 patches) | IoU, water-bearing patches | **0.734** (MNDWI baseline 0.450) |
+| | Dice (test mean) | 0.584 |
+| | IoU, pooled micro (3.3% water) | 0.082 |
+| Forecast 24 h | CSI / FAR / MAE | **0.674** / 0.184 / 2.58 m³/s |
+| Forecast 48 h | CSI / FAR / MAE | 0.480 / 0.329 / 3.88 m³/s |
+| Forecast 72 h | CSI / FAR / MAE | 0.358 / 0.443 / 4.51 m³/s |
+| Routing | 200 / 200 requests, 38,247-node graph | 4.21 s total, 26.7 min mean travel |
+| Data | 7 stations × 4,016 days | 28,112 station-days |
+| Tests | `pytest` | 4 passed, 1 skipped (router needs `data/raw`) |
+
+Every number above is read from `results/*.json` and `runs/*.json`; nothing is typed by hand.
+The pooled micro IoU is reported next to the water-bearing IoU because 3.3% of pixels are
+water — the per-patch figure hides that class imbalance, and both belong in an honest report.
+
+## 5. Data sources
+
+| Source | Used for | Access |
+|---|---|---|
+| Sentinel-2 L2A (Copernicus) | water segmentation | STAC / WorldFloods v2 |
+| NASA POWER rainfall (via Open-Meteo archive) | forecast driver | open API |
+| GloFAS discharge (via Open-Meteo) | forecast target | open API |
+| IMD gridded rainfall | production adapter (`imdlib`) | requires IMD server access |
+| OpenStreetMap (Overpass) | roads, shelters | ODbL |
+| Census 2011 + LGD | village population, exposure | open data |
+
+Raw downloads are git-ignored; the cleaned outputs in `data/clean/` are committed so the
+dashboard and API run without re-fetching anything.
+
+## 6. Quickstart
 
 ```bash
-# 1 · install
+python -m venv .venv
+.venv\Scripts\activate          # Windows
 pip install -r requirements.txt
 
-# 2 · collect real data (each script prints what it fetches and why)
-python -m src.collect.download_discharge   # river discharge (GloFAS via Open-Meteo)
-python -m src.collect.download_rainfall   # ERA5 rainfall (Open-Meteo archive)
-python -m src.collect.download_osm         # roads + candidate shelters (Overpass)
-python -m src.collect.download_worldfloods # Sentinel-2 flood events (sample)
-python -m src.collect.download_census      # village population (Census/LGD)
+# refresh data (optional — data/clean is already committed)
+python -m src.collect.download_discharge
+python -m src.collect.download_rainfall
+python -m src.collect.download_osm
+python -m src.collect.download_worldfloods
+python -m src.collect.download_census
+python -m src.clean.clean_data --report
 
-# 3 · clean + format everything into data/clean (idempotent, QC-reported)
-python -m src.clean.clean_data
-
-# 4 · train the 72h forecaster on the real discharge series (minutes on CPU)
+# train and evaluate (CPU-friendly defaults)
 python -m src.models.train_forecast
-
-# 5 · train the segmentation U-Net (hours on GPU / small subset on CPU)
 python -m src.models.train_segmentation
 
-# 6 · serve
-uvicorn src.serving.api:app --port 8000
+# serve the dashboard + API
+python -m uvicorn src.serving.api:app --host 127.0.0.1 --port 8000
 ```
 
-## 6. Honesty ledger (what is real vs. simulated)
+On Windows, `run_demo.bat` does the QC report, starts the API and opens the dashboard in
+Chrome. Tests: `python -m pytest -q`.
+
+### API
+
+| Route | Purpose |
+|---|---|
+| `GET /health` | service status, data freshness, model versions |
+| `POST /segment` | flood mask for a Sentinel-2 GeoTIFF |
+| `GET /forecast/{station}` | 72 h discharge trajectory + P(danger) |
+| `POST /route` | village → nearest safe shelter |
+| `POST /report-voice` | voice note → damage ticket |
+| `GET /dashboard/{district}` | one-glance situation payload |
+
+## 7. Documentation
+
+- `docs/ARCHITECTURE.md` — planes, contracts and failure modes
+- `docs/EVALUATION.md` — metrics, baselines and interpretation
+- `figures/` — the plots used in the report and deck
+- Final report, slide deck, demo video, SRS and handbook are part of the SIC submission
+  package and are not duplicated in this repository.
+
+## 8. Honesty ledger
 
 | Claim | Status |
 |---|---|
-| 7-station discharge + rainfall series (Brahmaputra + Ganga basins, 2015-26) | **REAL** — 28,112 station-days in data/clean |
-| LSTM 72h forecast on real series | **REAL** — test CSI **0.68 avg**, FAR 0.15 (2025-26 hold-out); beats persistence on all 7 stations (`runs/forecast_metrics.json`) |
-| OSM roads + shelters for Dhemaji | **REAL** — 15,959 ways, 15 shelters, 68 villages (Overpass) |
-| Sentinel-2 WorldFloods incl. 4 India Fani events | **REAL** — 8 events with masks; full 509-event training = documented GPU command |
-| Segmentation full-run IoU 0.734 vs MNDWI 0.450 | **REAL** — `results/segmentation_metrics.json` (archived full run) |
-| Indic STT (Assamese/Bhojpuri) production | **CONTRACT** — pipeline + 3-language fixtures + tests; production binds IndicWhisper (handbook §3.5) |
-| Test suite | **5/5 passing** — data contracts, router <5 s, voice end-to-end |
+| 7-station discharge + rainfall series, 2015–2025 | **real** — 28,112 station-days in `data/clean` |
+| 72 h LSTM forecast | **real** — trained on the series above; CSI 0.674 / 0.480 / 0.358 |
+| OSM roads and shelters for Dhemaji | **real** — 15,959 routable ways, 15 shelters, 68 villages |
+| Sentinel-2 water segmentation | **real** — 15 scenes, 60 patches; water-bearing IoU 0.734 |
+| Production Assamese/Bhojpuri STT | **contract** — pipeline, fixtures and tests; production binds IndicWhisper |
+| IMD gridded rainfall | **adapter** — fetcher written; enabled when IMD access is available |
 
-Every number that reaches the report or the deck comes from `runs/*.json` — nothing
-hand-typed.
+## 9. AI assistance
+
+LLM-based coding and writing assistants were used for code review, documentation drafts and
+figure generation. All experiments, data checks, numerical claims and final edits were
+verified by the author.

@@ -1,48 +1,44 @@
-# VaruMitra build pipeline
-# Reproducible, step-by-step: data -> clean -> train -> evaluate -> serve -> demo
+# VaruMitra — reproducible pipeline
+# data -> clean -> train -> serve -> demo
 
-PY      := python3
-DISTRICT?= dhemaji
+PY ?= python
+PORT ?= 8000
 
-.DEFAULT_GOAL := help
+.PHONY: help install data clean train-forecast train-segmentation test serve demo
 
 help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \\033[36m%-18s\\033[0m %s\\n", $$1, $$2}'
+	@echo "install             install Python dependencies"
+	@echo "data                collect all raw open data"
+	@echo "clean               validate and harmonise into data/clean"
+	@echo "train-forecast      train the 72 h LSTM"
+	@echo "train-segmentation  train the Sentinel-2 U-Net"
+	@echo "test                run the test suite"
+	@echo "serve               start the FastAPI service"
+	@echo "demo                start the service and open the dashboard"
 
-setup:            ## install package + dev tools
-	$(PY) -m pip install -e ".[dev]"
+install:
+	$(PY) -m pip install -r requirements.txt
 
-data:             ## collect all raw data (hydro + Sentinel-2 + OSM)
-	$(PY) -m varumitra.data.cli all --config configs/$(DISTRICT).yaml
+data:
+	$(PY) -m src.collect.download_discharge
+	$(PY) -m src.collect.download_rainfall
+	$(PY) -m src.collect.download_osm
+	$(PY) -m src.collect.download_worldfloods
+	$(PY) -m src.collect.download_census
 
-data-hydro:       ## collect rainfall + river discharge
-	$(PY) -m varumitra.data.cli hydro --config configs/$(DISTRICT).yaml
+clean:
+	$(PY) -m src.clean.clean_data --report
 
-data-satellite:   ## collect Sentinel-2 windows
-	$(PY) -m varumitra.data.cli satellite --config configs/$(DISTRICT).yaml
+train-forecast:
+	$(PY) -m src.models.train_forecast
 
-data-osm:         ## collect OSM road network
-	$(PY) -m varumitra.data.cli osm --config configs/$(DISTRICT).yaml
+train-segmentation:
+	$(PY) -m src.models.train_segmentation
 
-clean-data:       ## run automated cleaning + QC report
-	$(PY) -m varumitra.data.clean_and_format --config configs/$(DISTRICT).yaml
+test:
+	$(PY) -m pytest -q
 
-train:            ## train both models (forecast + segmentation)
-	$(PY) -m varumitra.models.train_forecast --config configs/$(DISTRICT).yaml
-	$(PY) -m varumitra.models.train_segmentation --config configs/$(DISTRICT).yaml
+serve:
+	$(PY) -m uvicorn src.serving.api:app --host 127.0.0.1 --port $(PORT)
 
-evaluate:         ## evaluate both models on held-out data
-	$(PY) -m varumitra.models.evaluate --config configs/$(DISTRICT).yaml
-
-test:             ## run unit tests
-	$(PY) -m pytest
-
-serve:            ## launch the district API
-	$(PY) -m varumitra.serve.api --config configs/$(DISTRICT).yaml
-
-demo:             ## record the dashboard demo video (Playwright)
-	node scripts/record_demo.js
-
-all: setup data clean-data train test ## full pipeline end-to-end
-
-.PHONY: help setup data data-hydro data-satellite data-osm clean-data train evaluate test serve demo all
+demo: serve

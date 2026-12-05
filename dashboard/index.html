@@ -1,0 +1,1042 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VaruMitra â€” an offline flood situation room for Dhemaji district, Assam: 72-hour river forecasting, evacuation routing, multilingual voice alerts and satellite flood mapping.">
+<title>VaruMitra â€” Dhemaji district situation room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231c6a96'/%3E%3Cpath d='M5 6l7 12 7-12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c6a96">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<style>
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#14212b; --muted:#566672;
+  --line:#d7dee4; --line-strong:#aeb9c2;
+  --accent:#1c6a96; --accent-soft:#e1eef6;
+  --water:#b5d5e8; --river-line:#6ea8ca;
+  --danger:#a8431a; --danger-soft:#fbeee6;
+  --ok:#0e6f66; --ok-soft:#e3f3f0;
+  --font-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --t-caption:12px; --t-small:13px; --t-body:15px; --t-h3:20px; --t-h2:26px; --t-display:34px;
+  --r-s:6px; --r-m:10px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --dur-fast:100ms; --dur-base:150ms; --dur-enter:240ms; --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.55 var(--font-body);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:var(--sp-2);background:var(--surface);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);z-index:60}
+.skip:focus{left:var(--sp-2)}
+
+/* ---- command bar ---- */
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:var(--sp-5);min-height:64px;padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+.brand{display:flex;align-items:center;gap:var(--sp-3)}
+.mark{width:36px;height:36px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+h1{font:600 var(--t-h2)/1.1 var(--font-display);letter-spacing:-.01em}
+.sub{font-size:var(--t-small);color:var(--muted);letter-spacing:.01em}
+.facts{display:flex;gap:var(--sp-5);margin-left:auto}
+.facts b{display:block;font:600 var(--t-h3)/1.15 var(--font-display);letter-spacing:-.01em}
+.facts span{font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em}
+.live{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-small);color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.chapter{font-size:var(--t-small);font-weight:550;letter-spacing:.02em;background:var(--ink);color:var(--surface);border-radius:999px;padding:var(--sp-1) var(--sp-3);white-space:nowrap}
+
+/* ---- layout ---- */
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--sp-4) var(--sp-6)}
+.grid{display:grid;gap:var(--sp-4);margin-top:var(--sp-4)}
+.grid-hero,.grid-mid,.grid-low{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.col{display:grid;gap:var(--sp-4);align-content:start;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-4);min-width:0;transition:box-shadow var(--dur-enter) var(--ease),border-color var(--dur-enter) var(--ease)}
+.card.lit{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.card>h2{font-size:var(--t-small);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:var(--t-small);color:var(--muted);margin-top:2px;letter-spacing:.01em}
+.note{font-size:var(--t-caption);color:var(--muted);margin-top:var(--sp-3);letter-spacing:.01em;max-width:65ch}
+
+/* ---- map ---- */
+.map-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-3);align-items:center}
+.tog{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:var(--t-caption);font-weight:550;cursor:pointer;user-select:none;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.tog input{margin:0;accent-color:var(--accent);cursor:pointer}
+.tog:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.tog-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:var(--t-caption);font-weight:550}
+.tog-btn:hover{background:var(--bg)}
+.map{margin-top:var(--sp-2);border-radius:var(--r-s);overflow:hidden;background:#eef3f6;border:1px solid var(--line);position:relative}
+.map svg{display:block;width:100%;height:auto}
+@keyframes riverFlow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.flow-stream{fill:none;stroke:#1c6a96;stroke-dasharray:6 6;stroke-linecap:round;animation:riverFlow 1.4s linear infinite;pointer-events:none;opacity:.65}
+.vp,.sp{cursor:pointer;transition:transform var(--dur-fast) var(--ease),opacity var(--dur-fast) var(--ease)}
+.vp:hover,.sp:hover{opacity:.85}
+.rt{transition:opacity var(--dur-fast) var(--ease),stroke-width var(--dur-fast) var(--ease)}
+.inspect{margin-top:var(--sp-2);padding:8px 12px;border-radius:var(--r-s);background:var(--bg);border:1px solid var(--line);font-size:var(--t-small);display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.inspect strong{color:var(--accent)}
+.status{margin-top:var(--sp-2);font-size:var(--t-body);font-weight:550}
+.legend{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;flex:none;position:relative}
+.sw.village::after,.sw.riverside::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#566672}
+.sw.riverside::after{background:var(--danger)}
+.sw.shelter::after{content:"";position:absolute;inset:3px;border-radius:2px;background:var(--ok)}
+.sw.route::after{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px dashed var(--ok)}
+.sw.water::after{content:"";position:absolute;inset:2px 0;border-radius:2px;background:var(--water)}
+
+/* ---- charts + numbers ---- */
+.chart{margin-top:var(--sp-3)}
+.chart svg{display:block;width:100%;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
+.kpi b{display:block;font:600 var(--t-h2)/1.15 var(--font-display);letter-spacing:-.01em}
+.kpi span{font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em;display:block}
+.tbl{width:100%;border-collapse:collapse;margin-top:var(--sp-3);font-size:var(--t-small)}
+.tbl th{font-weight:550;color:var(--muted);text-align:right;padding:var(--sp-1) 0;letter-spacing:.02em}
+.tbl td{text-align:right;padding:var(--sp-1) 0;border-top:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.big{font:600 var(--t-display)/1.1 var(--font-display);letter-spacing:-.015em}
+.big small{font:400 var(--t-body)/1.4 var(--font-body);color:var(--muted);letter-spacing:0;margin-left:var(--sp-2)}
+
+/* ---- replay controls ---- */
+.controls{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--sp-3);border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:550;font-size:var(--t-small);letter-spacing:.02em;transition:background var(--dur-fast) var(--ease)}
+.btn:hover{background:var(--bg)}
+.btn:active{transform:translateY(1px)}
+.scrub{flex:1 1 220px;display:flex;align-items:center}
+.scrub input{width:100%;accent-color:var(--accent);min-height:24px}
+.readout{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
+.readout b{font:600 var(--t-h3)/1.2 var(--font-display);letter-spacing:-.01em}
+.readout span{font-size:var(--t-small);color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px var(--sp-3);font-weight:550;font-size:var(--t-small)!important;letter-spacing:.02em;color:var(--ink)!important;background:var(--bg)}
+.chip.hot{background:var(--danger-soft);color:var(--danger)!important}
+
+/* ---- stations ---- */
+.stations{margin-top:var(--sp-3)}
+.stations li{display:grid;grid-template-columns:minmax(0,1fr) 96px 44px;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;border-top:1px solid var(--line);font-size:var(--t-small)}
+.stations li:first-child{border-top:0}
+.stations .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stations .nm small{display:block;color:var(--muted);font-size:var(--t-caption);letter-spacing:.01em}
+.stations .meter{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.stations .meter i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.stations .v{font-weight:600;text-align:right}
+
+/* ---- village watch list ---- */
+.triage{margin:var(--sp-3) 0 0;padding:0;list-style:none;display:grid}
+.triage li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px var(--sp-2);padding:var(--sp-2) 0;border-top:1px solid var(--line);align-items:center}
+.triage li:first-child{border-top:0}
+.triage button{justify-self:start;background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--accent);text-align:left}
+.triage button:hover{text-decoration:underline}
+.triage .meta{grid-column:1;font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em}
+.triage .tag{grid-column:2;grid-row:1/3;align-self:center;white-space:nowrap;background:var(--bg)}
+.brief-actions{display:flex;justify-content:flex-end;gap:var(--sp-2);margin-top:var(--sp-4);flex-wrap:wrap}
+
+/* ---- voice ---- */
+.tabs{display:flex;gap:var(--sp-1);margin-top:var(--sp-3)}
+.tabs button{min-height:32px;padding:0 var(--sp-3);border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:var(--t-small);font-weight:550;letter-spacing:.02em;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.alert{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-s);background:var(--accent-soft)}
+.alert p{font-size:var(--t-h3);line-height:1.45}
+.alert .gloss{font-size:var(--t-body);color:var(--muted);margin-top:var(--sp-1)}
+.alert .to{font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em}
+.ticket{margin-top:var(--sp-3);border-top:1px solid var(--line);padding-top:var(--sp-3);display:grid;gap:var(--sp-1);font-size:var(--t-small)}
+.ticket .q{font-size:var(--t-body)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.tag{border:1px solid var(--line-strong);border-radius:999px;padding:1px var(--sp-2);font-size:var(--t-caption);letter-spacing:.02em}
+.tag.warn{border-color:var(--danger);color:var(--danger)}
+
+/* ---- segmentation compare ---- */
+.compare{position:relative;margin-top:var(--sp-3);border-radius:var(--r-s);overflow:hidden;background:#0e1a22;--x:50%;user-select:none;touch-action:pan-y}
+.compare img{width:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.compare .over{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compare .divider{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.compare .lbl{position:absolute;top:var(--sp-2);font-size:var(--t-caption);letter-spacing:.02em;color:#fff;background:rgba(14,26,34,.82);padding:2px var(--sp-2);border-radius:4px}
+.compare .lbl.a{left:var(--sp-2)} .compare .lbl.b{right:var(--sp-2)}
+.seg-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3)}
+.patches{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:var(--sp-3)}
+.patches i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.patches i.low{background:var(--line-strong)}
+
+/* ---- data pipeline ---- */
+.qc{margin-top:var(--sp-3);font-size:var(--t-small)}
+.qc li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:var(--sp-2);padding:var(--sp-1) 0;border-top:1px solid var(--line);align-items:baseline}
+.qc li:first-child{border-top:0}
+.qc li>span:nth-child(2){overflow-wrap:anywhere}
+.qc .src{font-weight:550;letter-spacing:.02em;text-transform:uppercase;font-size:var(--t-caption);color:var(--muted)}
+.qc .n{font-weight:600}
+
+/* ---- footer + demo caption ---- */
+footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);letter-spacing:.01em;display:flex;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+#caption{position:fixed;left:50%;bottom:var(--sp-4);transform:translateX(-50%);z-index:50;max-width:min(900px,92vw);background:rgba(20,33,43,.94);color:#f1f5f9;padding:var(--sp-3) var(--sp-5);border-radius:var(--r-m);font-size:var(--t-body);line-height:1.5;text-align:center;pointer-events:none;opacity:0;transition:opacity var(--dur-enter) var(--ease)}
+#caption.show{opacity:1}
+
+@media (max-width:1100px){
+  .grid-hero,.grid-mid,.grid-low{grid-template-columns:minmax(0,1fr)}
+  .bar-in{flex-wrap:wrap;gap:var(--sp-3)}
+  .facts{margin-left:0;flex-wrap:wrap;gap:var(--sp-4)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .btn:active{transform:none}
+  .flow-stream{animation:none}
+}
+@media print{
+  @page{margin:12mm}
+  :root{--bg:#fff;--surface:#fff}
+  body{background:#fff;color:#000}
+  .bar{position:static;border-bottom:1px solid #000}
+  .skip,.map-controls,.tabs,.scrub,#play,#btn-peak,.brief-actions,#caption,.tog-btn,#btn-clear-map,#btn-speak{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .grid{display:block;margin-top:10px}
+  .card{break-inside:avoid;box-shadow:none;border-color:#999;margin-bottom:10px}
+  .map svg,.chart svg{max-height:360px}
+  .compare{max-width:420px}
+  .patches{display:none}
+  .note,.lede,.kpi span,.filters{color:#333}
+  footer{font-size:9pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5l8 14 8-14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>
+        <h1>VaruMitra</h1>
+        <p class="sub">Dhemaji district situation room Â· Assam</p>
+      </div>
+    </div>
+    <ul class="facts" aria-label="District facts">
+      <li><b id="f-days">â€”</b><span>station-days of river data</span></li>
+      <li><b id="f-vill">â€”</b><span>villages</span></li>
+      <li><b id="f-shel">â€”</b><span>candidate shelters</span></li>
+      <li><b id="f-pop">â€”</b><span>residents, Census 2011</span></li>
+    </ul>
+    <p class="live"><span class="dot" aria-hidden="true"></span>data through <time id="f-date">â€”</time><span class="chip" id="offline-chip" hidden>offline ready</span></p>
+    <p class="chapter" id="chapter" hidden></p>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div class="grid grid-hero">
+    <article class="card" id="c-map" data-od-id="district-map">
+      <h2>District map</h2>
+      <p class="lede">OpenStreetMap roads and rivers Â· toggle layers, animate water flow, or click any village/shelter</p>
+      <div class="map-controls" id="map-controls" role="group" aria-label="Map layers">
+        <label class="tog"><input type="checkbox" id="tog-water" checked> Water &amp; rivers</label>
+        <label class="tog"><input type="checkbox" id="tog-flow" checked> Water flow</label>
+        <label class="tog"><input type="checkbox" id="tog-roads" checked> Roads</label>
+        <label class="tog"><input type="checkbox" id="tog-routes" checked> Evacuation routes</label>
+        <label class="tog"><input type="checkbox" id="tog-villages" checked> Villages</label>
+        <label class="tog"><input type="checkbox" id="tog-riverside"> Riverside â‰¤1 km only</label>
+        <label class="tog"><input type="checkbox" id="tog-shelters" checked> Shelters</label>
+        <button type="button" class="tog-btn" id="btn-clear-map" hidden>Clear selection</button>
+      </div>
+      <div class="map"><svg id="map" role="group" aria-labelledby="map-title map-desc"></svg></div>
+      <div class="inspect" id="map-inspect" aria-live="polite"><span>Click any village circle or shelter square on the map to inspect its evacuation path and distance to water.</span><span class="chip" id="flow-badge">flow: normal</span></div>
+      <p class="status" id="map-status" aria-live="polite">â€”</p>
+      <ul class="legend" aria-label="Map legend">
+        <li><i class="sw village"></i>village</li>
+        <li><i class="sw riverside"></i><span id="lg-river">within 1 km of a river</span></li>
+        <li><i class="sw shelter"></i>candidate shelter</li>
+        <li><i class="sw route"></i>evacuation path on foot</li>
+        <li><i class="sw water"></i>river / water</li>
+      </ul>
+    </article>
+
+    <div class="col">
+      <article class="card" id="c-fc" data-od-id="forecast">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">72-hour river forecast</h2>
+          <div class="tabs" style="margin:0" role="tablist" aria-label="Forecast window" id="fc-mode-tabs">
+            <button type="button" role="tab" data-mode="replay" aria-selected="true">Synced to replay</button>
+            <button type="button" role="tab" data-mode="latest" aria-selected="false" id="fc-latest">Latest (2026-11-26)</button>
+          </div>
+        </div>
+        <p class="lede" id="fc-lede">FloodLSTM Â· issued â€”</p>
+        <div class="chart"><svg id="fc" viewBox="0 0 420 190" role="img" aria-labelledby="fc-title"></svg></div>
+        <div class="kpis">
+          <div class="kpi"><b id="k-p">â€”</b><span>probability of crossing danger level in 72&nbsp;h</span></div>
+          <div class="kpi"><b id="k-fp">â€”</b><span>forecast peak, mÂ³/s</span></div>
+          <div class="kpi"><b id="k-op">â€”</b><span>what the river actually did, mÂ³/s</span></div>
+        </div>
+        <table class="tbl">
+          <caption class="visually-hidden">Forecast skill by horizon on held-out data</caption>
+          <thead><tr><th scope="col">Horizon</th><th scope="col">MAE</th><th scope="col">CSI</th><th scope="col">POD</th><th scope="col">FAR</th></tr></thead>
+          <tbody id="horizons"></tbody>
+        </table>
+        <p class="note" id="fc-note"></p>
+      </article>
+
+      <article class="card" id="c-voice" data-od-id="voice-alerts">
+        <h2>Voice alerts and damage intake</h2>
+        <p class="lede">Alerts out in three languages Â· voice notes in as structured tickets</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:var(--sp-3)">
+          <div class="tabs" style="margin:0" role="tablist" aria-label="Alert language" id="lang-tabs"></div>
+          <button type="button" class="tog-btn" id="btn-speak">Speak alert</button>
+        </div>
+        <div class="alert" id="alert-panel" role="tabpanel" tabindex="0">
+          <p class="to" id="al-to">â€”</p>
+          <p id="al-text" lang="hi">â€”</p>
+          <p class="gloss" id="al-en">â€”</p>
+        </div>
+        <div class="ticket">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <p class="to" style="margin:0">Voice note received</p>
+            <div class="tabs" style="margin:0" id="ticket-tabs" role="tablist" aria-label="Sample voice tickets"></div>
+          </div>
+          <p class="q" id="tk-quote">â€”</p>
+          <div class="tags" id="tk-tags"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="grid grid-mid">
+    <article class="card" id="c-replay" data-od-id="monsoon-replay">
+      <h2>Monsoon 2022 replay</h2>
+      <p class="lede">Jiadhal river at Dhemaji Â· click the chart or drag the slider to scrub Â· danger level is the 90th percentile of the station's record</p>
+      <div class="chart"><svg id="hydro" viewBox="0 0 800 250" role="img" aria-labelledby="hydro-title" style="cursor:crosshair"></svg></div>
+      <div class="controls">
+        <button class="btn" id="play" type="button"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path id="play-ico" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span id="play-lbl">Play</span></button>
+        <button class="btn" id="btn-peak" type="button">Jump to peak</button>
+        <label class="scrub"><span class="visually-hidden">Day of the 2022 monsoon</span><input id="scrub" type="range" min="0" max="1" step="1" value="0"></label>
+        <output class="readout" for="scrub"><b id="ro-date">â€”</b><span id="ro-q">â€”</span><span class="chip" id="ro-state">â€”</span></output>
+      </div>
+    </article>
+
+    <article class="card" id="c-stations" data-od-id="forecast-skill">
+      <h2>Forecast skill by station</h2>
+      <p class="lede">Held-out floods of 2025â€“26 Â· peak discharge error against a persistence baseline</p>
+      <p class="big" style="margin-top:var(--sp-3)"><span id="csi-mean">â€”</span><small>mean critical success index across <span id="csi-n">â€”</span> stations</small></p>
+      <ul class="stations" id="stations"></ul>
+      <p class="note" id="st-note"></p>
+    </article>
+  </div>
+
+  <div class="grid grid-low">
+    <article class="card" id="c-seg" data-od-id="flood-segmentation">
+      <h2>Flood water from satellite imagery</h2>
+      <p class="lede">Sentinel-2, 11 August 2022, Brahmaputra window Â· drag to reveal the model's water mask</p>
+      <div class="compare" id="compare" style="--x:50%">
+        <img src="assets/seg_input.png" alt="False-colour Sentinel-2 image of the Brahmaputra river near Dhemaji" draggable="false">
+        <img class="over" src="assets/seg_pred.png" alt="The attention U-Net's predicted water mask overlaid on the same image" draggable="false">
+        <span class="divider" aria-hidden="true"></span>
+        <span class="lbl a">U-Net water mask</span>
+        <span class="lbl b">Satellite image</span>
+      </div>
+      <label class="scrub" style="margin-top:var(--sp-2)"><span class="visually-hidden">Reveal the model's water mask</span><input id="wipe" type="range" min="0" max="100" step="1" value="50"></label>
+      <div class="seg-kpis">
+        <div class="kpi"><b id="s-iou">â€”</b><span>IoU on patches that contain water</span></div>
+        <div class="kpi"><b id="s-mndwi">â€”</b><span>MNDWI physics baseline, same patches</span></div>
+        <div class="kpi"><b id="s-split">â€”</b><span>train / validation / test patches</span></div>
+      </div>
+      <div class="patches" id="patches" role="img" aria-label="IoU of each of the 12 test patches"></div>
+      <p class="note" id="s-note"></p>
+    </article>
+
+    <div class="col">
+      <article class="card" id="c-triage" data-od-id="village-triage">
+        <h2>Village watch list</h2>
+        <p class="lede">Route gaps first, then riverside villages with the longest walk to a shelter</p>
+        <ol class="triage" id="triage"></ol>
+        <p class="note" id="triage-note"></p>
+      </article>
+
+      <article class="card" id="c-data" data-od-id="data-pipeline">
+        <h2>Data pipeline</h2>
+        <p class="lede">Automated cleaning and quality control Â· gaps are flagged, never invented</p>
+        <ul class="qc" id="qc"></ul>
+        <p class="note" id="qc-note"></p>
+      </article>
+    </div>
+  </div>
+
+  <div class="brief-actions">
+    <button class="btn" id="btn-print" type="button">Print brief</button>
+    <button class="btn" id="btn-export" type="button">Export brief (JSON)</button>
+    <button class="btn" id="btn-csv" type="button">Export villages (CSV)</button>
+  </div>
+
+  <footer>
+    <span id="prov">â€”</span>
+    <span>Map data Â© OpenStreetMap contributors, available under the Open Database License.</span>
+  </footer>
+</main>
+
+<p id="caption" role="status" aria-live="polite"></p>
+
+<script src="assets/data.js"></script>
+<script>
+"use strict";
+const D = window.DASH || {};
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const fmt = n => n == null ? "â€”" : n.toLocaleString("en-IN");
+const el = (tag, attrs, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+
+/* ---------- header ---------- */
+$("f-days").textContent = fmt(D.series && D.series.rows);
+$("f-vill").textContent = D.map && fmt(D.map.villages.length);
+$("f-shel").textContent = D.map && fmt(D.map.shelters.length);
+$("f-pop").textContent = D.district && fmt(D.district.population);
+$("f-date").textContent = D.series && D.series.date_max;
+$("lg-river").textContent = D.map && D.map.riverside_rule || "within 1 km of a river";
+$("prov").textContent = `Every figure on this page is generated from the project's own cleaned data and model runs â€” snapshot of ${D.generated || "â€”"}.`;
+
+/* ---------- map ---------- */
+(function map() {
+  const M = D.map; if (!M) return;
+  const svg = $("map");
+  svg.setAttribute("viewBox", `0 0 ${M.width || 1000} ${M.height}`);
+  if (!$("map-title")) {
+    svg.insertAdjacentHTML("afterbegin",
+      `<title id="map-title">District map of Dhemaji with roads, rivers, villages, shelters and evacuation paths</title>` +
+      `<desc id="map-desc">OpenStreetMap roads and rivers of Dhemaji district, with villages, candidate shelters and walking evacuation routes overlaid.</desc>`);
+  }
+
+  const base = el("g", {id: "map-base"}, svg);
+  const waterPolys = M.water.map(poly =>
+    el("path", {d: "M" + poly.map(p => p.join(",")).join("L") + "Z", fill: "var(--water)"}, base));
+  M.water_inner.forEach(poly => el("path", {d: "M" + poly.map(p => p.join(",")).join("L") + "Z", fill: "#eef3f6"}, base));
+
+  const gRoads = el("g", {id: "map-roads"}, svg);
+  [["minor", "#c3cfd8", 1.4], ["track", "#c9d3da", 1.1], ["major", "#9fb2c0", 2.1]]
+    .forEach(([g, col, w]) => {
+      const grp = M.roads[g];
+      if (grp && grp.d) el("path", {d: grp.d, fill: "none", stroke: col, "stroke-width": w}, gRoads);
+    });
+
+  const gRiv = el("g", {id: "map-rivers"}, svg);
+  M.rivers.slice(0, 120).forEach(r =>
+    el("path", {d: r.d, fill: "none", stroke: "var(--river-line)",
+                "stroke-width": r.kind === "river" ? 2.4 : 1.2, "stroke-linecap": "round"}, gRiv));
+
+  const gFlow = el("g", {id: "map-flow"}, svg);
+  const flowPaths = M.rivers.slice(0, 80).map(r =>
+    el("path", {d: r.d, class: "flow-stream",
+                "stroke-width": r.kind === "river" ? 2.2 : 1.1}, gFlow));
+
+  // Geometry keys (x,y of the first path point) tie a route to its village
+  // even when two villages share a display name (e.g. the two KhowÄngs).
+  const pointKey = xy => `${Number(xy[0])},${Number(xy[1])}`;
+  const routeKey = d => {
+    const m = /^M(-?[\d.]+),(-?[\d.]+)/.exec(d);
+    return m ? `${Number(m[1])},${Number(m[2])}` : null;
+  };
+  const routeByStart = new Map();
+  const routesByShelter = new Map();
+  const gRoutes = el("g", {id: "map-routes"}, svg);
+  const routeEls = [];
+  M.routes.forEach(r => {
+    if (!r.d || r.d.length <= 8) return;
+    const p = el("path", {d: r.d, fill: "none", stroke: "var(--ok)", "stroke-width": 1.6,
+                          "stroke-dasharray": "5 4", opacity: 0.6, class: "rt",
+                          "data-village": r.village, "data-shelter": r.shelter}, gRoutes);
+    routeEls.push({el: p, data: r});
+    const key = routeKey(r.d);
+    if (key) routeByStart.set(key, {el: p, data: r});
+    if (!routesByShelter.has(r.shelter)) routesByShelter.set(r.shelter, []);
+    routesByShelter.get(r.shelter).push({el: p, data: r});
+  });
+
+  const gPts = el("g", {id: "map-pts"}, svg);
+  const gVillages = el("g", {id: "map-villages"}, gPts);
+  const villageEls = M.villages.map(v => {
+    const riverside = v.dist_water_km != null && v.dist_water_km <= 1.0;
+    const c = el("circle", {cx: v.xy[0], cy: v.xy[1], r: 3.6, fill: riverside ? "var(--danger)" : "#566672",
+                            stroke: "#fff", "stroke-width": 1, class: "vp", tabindex: "0",
+                            role: "button", "aria-label": `Village ${v.name}`,
+                            "data-name": v.name}, gVillages);
+    const title = el("title", {}, c);
+    title.textContent = `${v.name} (${v.dist_water_km != null ? v.dist_water_km + " km from water" : "village"})`;
+    return {el: c, data: v, riverside, key: pointKey(v.xy)};
+  });
+
+  const gShelters = el("g", {id: "map-shelters"}, gPts);
+  const shelterEls = M.shelters.map(s => {
+    const r = el("rect", {x: s.xy[0] - 4.5, y: s.xy[1] - 4.5, width: 9, height: 9, rx: 1.8,
+                          fill: "var(--ok)", stroke: "#fff", "stroke-width": 1.1, class: "sp",
+                          tabindex: "0", role: "button", "aria-label": `Shelter ${s.name}`,
+                          "data-name": s.name}, gShelters);
+    const title = el("title", {}, r);
+    title.textContent = `${s.name} (${s.amenity || "shelter"})`;
+    return {el: r, data: s};
+  });
+
+  const gLbl = el("g", {id: "map-labels"}, svg);
+  M.labels.forEach(l => {
+    const t = el("text", {x: l.x, y: l.y, "font-size": 13, fill: "#48606f",
+                          "font-style": "italic", "text-anchor": "middle"}, gLbl);
+    t.textContent = l.name;
+  });
+
+  let selected = null;
+  function applyLayers() {
+    const showWater = $("tog-water").checked;
+    const showFlow = $("tog-flow").checked && showWater;
+    const showRoads = $("tog-roads").checked;
+    const showRoutes = $("tog-routes").checked;
+    const showVill = $("tog-villages").checked;
+    const onlyRiv = $("tog-riverside").checked;
+    const showShel = $("tog-shelters").checked;
+
+    base.style.display = showWater ? "" : "none";
+    gRiv.style.display = showWater ? "" : "none";
+    gFlow.style.display = showFlow ? "" : "none";
+    gRoads.style.display = showRoads ? "" : "none";
+    gRoutes.style.display = showRoutes ? "" : "none";
+    gVillages.style.display = showVill ? "" : "none";
+    gShelters.style.display = showShel ? "" : "none";
+
+    villageEls.forEach(({el: c, key, riverside}) => {
+      const visible = !onlyRiv || riverside;
+      c.style.display = visible ? "" : "none";
+      const isSel = selected && selected.type === "village" && selected.key === key;
+      c.setAttribute("r", isSel ? 6.2 : 3.6);
+      c.setAttribute("stroke-width", isSel ? 2.2 : 1);
+      c.setAttribute("opacity", selected && !isSel && selected.type === "village" ? 0.45 : 1);
+    });
+
+    shelterEls.forEach(({el: r, data: s}) => {
+      const isSel = selected && ((selected.type === "shelter" && selected.name === s.name) ||
+        (selected.type === "village" && selected.route && selected.route.shelter === s.name));
+      r.setAttribute("width", isSel ? 12 : 9);
+      r.setAttribute("height", isSel ? 12 : 9);
+      r.setAttribute("x", s.xy[0] - (isSel ? 6 : 4.5));
+      r.setAttribute("y", s.xy[1] - (isSel ? 6 : 4.5));
+      r.setAttribute("stroke-width", isSel ? 2 : 1.1);
+    });
+
+    routeEls.forEach(({el: p, data: r}) => {
+      const key = routeKey(r.d);
+      const vObj = villageEls.find(x => x.key === key);
+      const passesFilter = !onlyRiv || (vObj && vObj.riverside);
+      if (!passesFilter) { p.style.display = "none"; return; }
+      p.style.display = "";
+      const match = selected && (
+        (selected.type === "village" && selected.key === key) ||
+        (selected.type === "shelter" && r.shelter === selected.name)
+      );
+      if (selected) {
+        p.setAttribute("opacity", match ? 0.95 : 0.12);
+        p.setAttribute("stroke-width", match ? 2.8 : 1.2);
+      } else {
+        p.setAttribute("opacity", 0.6);
+        p.setAttribute("stroke-width", 1.6);
+      }
+    });
+    $("btn-clear-map").hidden = !selected;
+  }
+
+  function selectVillage(v) {
+    const rt = routeByStart.get(pointKey(v.xy))?.data;
+    selected = {type: "village", key: pointKey(v.xy), name: v.name, route: rt || null};
+    const distTxt = v.dist_water_km != null ? `${v.dist_water_km} km to water` : "distance n/a";
+    const routeTxt = rt
+      ? `routed to <strong>${rt.shelter}</strong> (${rt.km} km Â· ${rt.walk_min} min walk)`
+      : "no road route recorded";
+    $("map-inspect").firstElementChild.innerHTML =
+      `<strong>${v.name}</strong> Â· ${distTxt} Â· ${routeTxt}`;
+    applyLayers();
+  }
+
+  function selectShelter(s) {
+    selected = {type: "shelter", name: s.name};
+    const list = routesByShelter.get(s.name) || [];
+    $("map-inspect").firstElementChild.innerHTML =
+      `<strong>${s.name}</strong> (${s.amenity || "shelter"}) Â· serves <strong>${list.length}</strong> villages`;
+    applyLayers();
+  }
+
+  function clearSelection() {
+    selected = null;
+    $("map-inspect").firstElementChild.textContent =
+      "Click any village circle or shelter square on the map to inspect its evacuation path and distance to water.";
+    applyLayers();
+  }
+
+  window.focusVillage = function(osmId) {
+    const v = M.villages.find(x => x.osm_id === osmId);
+    if (!v) return;
+    selectVillage(v);
+    $("c-map").scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center",
+    });
+  };
+
+  window.routeForVillage = v => routeByStart.get(pointKey(v.xy))?.data || null;
+
+  villageEls.forEach(({el: c, data: v}) => {
+    c.addEventListener("click", () => selectVillage(v));
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectVillage(v); } });
+  });
+  shelterEls.forEach(({el: r, data: s}) => {
+    r.addEventListener("click", () => selectShelter(s));
+    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectShelter(s); } });
+  });
+  $("btn-clear-map").addEventListener("click", clearSelection);
+  ["tog-water", "tog-flow", "tog-roads", "tog-routes", "tog-villages", "tog-riverside", "tog-shelters"]
+    .forEach(id => $(id).addEventListener("change", applyLayers));
+
+  window.setFlowLevel = function(ratio, date, q) {
+    const clamped = Math.max(0.15, Math.min(2.5, ratio || 0.3));
+    const dur = (2.1 / (0.6 + clamped)).toFixed(2) + "s";
+    flowPaths.forEach(p => {
+      p.style.animationDuration = dur;
+      p.style.opacity = Math.min(0.95, 0.35 + clamped * 0.4).toFixed(2);
+    });
+    const hot = ratio >= 1.0;
+    waterPolys.forEach(wp => wp.setAttribute("fill", hot ? "#7cb6d9" : "var(--water)"));
+    const badge = $("flow-badge");
+    badge.textContent = `flow ${date || ""}: ${Math.round(q || 0)} mÂ³/s (${ratio.toFixed(2)}Ã— danger)`;
+    badge.className = "chip" + (hot ? " hot" : "");
+  };
+
+  applyLayers();
+  const R = M.routing;
+  $("map-status").innerHTML = R
+    ? `<b>${R.routed}/${R.villages}</b> villages routed to their nearest shelter over the real road network in <b>${R.elapsed_s}s</b> â€” walking at 5 km/h, ${R.nodes.toLocaleString("en-IN")} road nodes.`
+    : "Road network not ingested on this machine â€” evacuation paths shown in the archived benchmark: 200/200 requests in 4.2 s.";
+})();
+
+/* ---------- forecast panel ---------- */
+(function forecast() {
+  const F = D.forecast; if (!F) return;
+  const RP = D.replay;
+  const L = F.issues || [];
+  const latestBtn = $("fc-latest");
+  if (latestBtn && F.latest_date) latestBtn.textContent = `Latest (${F.latest_date})`;
+  let mode = "replay";
+  let currentDay = 0;
+
+  function drawForecast(dayIdx) {
+    currentDay = dayIdx;
+    const useReplay = mode === "replay" && L[dayIdx] && RP;
+    const issue = useReplay ? L[dayIdx] : (F.latest || L[L.length - 1]);
+    const hist = useReplay
+      ? RP.discharge.slice(Math.max(0, dayIdx - 29), dayIdx + 1)
+      : F.history.discharge;
+    const dateLbl = useReplay ? RP.dates[dayIdx] : F.latest_date;
+
+    const svg = $("fc");
+    svg.innerHTML = `<title id="fc-title">30-day discharge history and the 72-hour forecast for ${F.station}</title>`;
+    const W = 420, Hh = 190, l = 40, r = 6, t = 12, b = 26;
+    const traj = issue ? issue.traj : null;
+    const act = issue && issue.actual;
+    const n = hist.length + (traj ? traj.length : 0) + 1;
+    const maxV = Math.max(...hist, F.danger, ...(traj || []), ...(act || [])) * 1.12;
+    const X = i => l + i * (W - l - r) / Math.max(1, n);
+    const Y = v => t + (Hh - t - b) * (1 - v / maxV);
+
+    el("line", {x1: l, x2: W - r, y1: Y(F.danger), y2: Y(F.danger), stroke: "var(--danger)",
+                "stroke-dasharray": "4 3", "stroke-width": 1.2}, svg);
+    const dl = el("text", {x: W - r, y: Y(F.danger) - 4, "font-size": 10, fill: "var(--danger)",
+                           "text-anchor": "end"}, svg);
+    dl.textContent = `danger ${fmt(F.danger)} mÂ³/s`;
+    for (const v of [0, maxV / 2, maxV]) {
+      el("line", {x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "var(--line)", "stroke-width": .8}, svg);
+      const tx = el("text", {x: l - 5, y: Y(v) + 3.5, "font-size": 10, fill: "var(--muted)",
+                             "text-anchor": "end"}, svg);
+      tx.textContent = v >= 1000 ? (v / 1000).toFixed(1) + "k" : Math.round(v);
+    }
+    const histD = "M" + hist.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("L");
+    el("path", {d: histD, fill: "none", stroke: "var(--accent)", "stroke-width": 2}, svg);
+    if (traj) {
+      const x0 = X(hist.length - 1), step = (W - l - r) / Math.max(1, n);
+      const trD = "M" + traj.map((v, i) => `${(x0 + (i + 1) * step).toFixed(1)},${Y(v).toFixed(1)}`).join("L");
+      el("path", {d: trD, fill: "none", stroke: "var(--danger)", "stroke-width": 2}, svg);
+      traj.forEach((v, i) => el("circle", {cx: x0 + (i + 1) * step, cy: Y(v), r: 2.4,
+                                           fill: "var(--danger)"}, svg));
+      if (act) act.forEach((v, i) => el("circle", {cx: x0 + (i + 1) * step, cy: Y(v), r: 2.8,
+                                                   fill: "none", stroke: "#566672", "stroke-width": 1.4}, svg));
+      el("line", {x1: x0, x2: x0, y1: t, y2: Hh - b, stroke: "var(--line-strong)",
+                  "stroke-dasharray": "3 3"}, svg);
+    }
+    const cap = el("text", {x: W - r, y: Hh - 6, "font-size": 10, fill: "var(--muted)",
+                            "text-anchor": "end"}, svg);
+    cap.textContent = `${hist.length}-day gauge history â†’ next 72 h`;
+    $("fc-lede").textContent = `${F.run.model} Â· issued for ${F.station} Â· data through ${dateLbl}`;
+    $("k-p").textContent = issue ? Math.round(issue.p_danger * 100) + "%" : "â€”";
+    $("k-fp").textContent = traj ? fmt(Math.round(Math.max(...traj))) : "â€”";
+    $("k-op").textContent = act ? fmt(Math.round(Math.max(...act))) : "no gauge data yet";
+  }
+
+  const modeTabs = $("fc-mode-tabs");
+  if (modeTabs) {
+    modeTabs.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        modeTabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b === btn));
+        drawForecast(currentDay);
+      });
+    });
+  }
+  $("horizons").innerHTML = F.horizons.map(h =>
+    `<tr><td>+${h.h}</td><td>${h.mae} mÂ³/s</td><td>${h.csi.toFixed(2)}</td><td>${h.pod.toFixed(2)}</td><td>${h.far.toFixed(2)}</td></tr>`).join("");
+  $("fc-note").textContent = `${F.horizons_note}. Skill measured on the held-out 2025â€“26 floods of the Jiadhal; ${F.note || ""}`;
+  window.renderForecastForDay = drawForecast;
+  drawForecast(0);
+})();
+
+/* ---------- voice panel ---------- */
+(function voice() {
+  const V = D.voice; if (!V) return;
+  const langs = [["hi", "Hindi"], ["as", "Assamese"], ["bho", "Bhojpuri"]];
+  const tabs = $("lang-tabs");
+  let activeLang = "hi";
+  function pick(code) {
+    activeLang = code;
+    const a = V.alerts[code];
+    $("al-to").textContent = `To every household in ${a.village} Â· chance-of-flood wording based on POD ${a.pod}`;
+    $("al-text").setAttribute("lang", code === "bho" ? "hi" : code);
+    $("al-text").textContent = a.text;
+    $("al-en").textContent = `â€œ${a.en}â€${a.reviewed ? "" : " â€” draft wording, community review pending"}`;
+    [...tabs.children].forEach(b => b.setAttribute("aria-selected", b.dataset.code === code));
+  }
+  langs.forEach(([code, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.code = code; b.textContent = label;
+    b.setAttribute("role", "tab");
+    b.addEventListener("click", () => pick(code));
+    tabs.appendChild(b);
+  });
+  pick("hi");
+
+  const btnSpeak = $("btn-speak");
+  if (btnSpeak) {
+    btnSpeak.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance($("al-text").textContent);
+      u.lang = activeLang === "as" ? "bn-IN" : "hi-IN";
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  const tTabs = $("ticket-tabs");
+  function showTicket(i) {
+    const tk = V.tickets[i] || V.tickets[0];
+    if (!tk) return;
+    $("tk-quote").textContent = `â€œ${tk.transcript}â€`;
+    $("tk-tags").innerHTML =
+      `<span class="tag">${tk.language}</span>` +
+      tk.intents.map(x => `<span class="tag">${x.replace(/_/g, " ").toLowerCase()}</span>`).join("") +
+      (tk.village ? `<span class="tag">${tk.village.name}</span>` : "") +
+      `<span class="tag warn">human verify</span><span class="tag">${tk.ticket}</span>`;
+    if (tTabs) [...tTabs.children].forEach((b, idx) => b.setAttribute("aria-selected", idx === i));
+  }
+  if (tTabs && V.tickets.length) {
+    V.tickets.forEach((tk, idx) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = `#${idx + 1}`; b.setAttribute("role", "tab");
+      b.addEventListener("click", () => showTicket(idx));
+      tTabs.appendChild(b);
+    });
+  }
+  if (V.tickets.length) showTicket(0);
+})();
+
+/* ---------- monsoon replay ---------- */
+(function replay() {
+  const R = D.replay; if (!R) return;
+  const svg = $("hydro");
+  svg.innerHTML = `<title id="hydro-title">Daily discharge and rainfall of the Jiadhal river, June to October 2022, with the danger level</title>`;
+  const W = 800, Hh = 250, l = 46, r = 8, t = 14, b = 26;
+  const N = R.discharge.length;
+  const maxQ = Math.max(...R.discharge, R.danger) * 1.12;
+  const maxR = Math.max(...R.rain, 1);
+  const X = i => l + i * (W - l - r) / (N - 1);
+  const YQ = v => t + (Hh - t - b) * (1 - v / maxQ);
+  const YR = v => t + (Hh - t - b) * (1 - v / maxR * 0.35);
+  R.rain.forEach((v, i) => v > 0 && el("rect", {x: X(i) - 2.4, y: YR(v), width: 4.8,
+    height: Hh - b - YR(v), fill: "#9db8c6", opacity: .75, class: "rn"}, svg));
+  const qD = "M" + R.discharge.map((v, i) => `${X(i).toFixed(1)},${YQ(v).toFixed(1)}`).join("L");
+  el("path", {d: qD, fill: "none", stroke: "var(--accent)", "stroke-width": 2.2, class: "qline"}, svg);
+  el("line", {x1: l, x2: W - r, y1: YQ(R.danger), y2: YQ(R.danger), stroke: "var(--danger)",
+              "stroke-dasharray": "5 4", "stroke-width": 1.4}, svg);
+  const dl = el("text", {x: X(Math.round(N * 0.64)), y: YQ(R.danger) - 6, "font-size": 11,
+                         fill: "var(--danger)", "text-anchor": "middle",
+                         style: "paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round"}, svg);
+  dl.textContent = `danger level ${fmt(R.danger)} mÂ³/s (Q90 of this station)`;
+  [["Jun", 0], ["Jul", 30], ["Aug", 61], ["Sep", 92], ["Oct", 122]].forEach(([m, i]) => {
+    if (i < N) { const tx = el("text", {x: X(i), y: Hh - 8, "font-size": 11, fill: "var(--muted)"}, svg); tx.textContent = m; }
+  });
+  const mark = el("line", {x1: X(0), x2: X(0), y1: t, y2: Hh - b, stroke: "var(--ink)",
+                           "stroke-width": 1.4, class: "mark"}, svg);
+  const markDot = el("circle", {cx: X(0), cy: YQ(R.discharge[0]), r: 4.5, fill: "var(--ink)", class: "markdot"}, svg);
+  const scrub = $("scrub");
+  scrub.max = N - 1; scrub.value = 0;
+  const playIco = $("play-ico"), playLbl = $("play-lbl");
+  let timer = null;
+  function setDay(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    scrub.value = i;
+    const q = R.discharge[i], hot = q > R.danger;
+    mark.setAttribute("x1", X(i)); mark.setAttribute("x2", X(i));
+    markDot.setAttribute("cx", X(i)); markDot.setAttribute("cy", YQ(q));
+    markDot.setAttribute("fill", hot ? "var(--danger)" : "var(--ink)");
+    $("ro-date").textContent = R.dates[i];
+    $("ro-q").textContent = `${fmt(Math.round(q))} mÂ³/s Â· rain ${fmt(Math.round(R.rain[i]))} mm`;
+    const st = $("ro-state");
+    st.textContent = hot ? "above danger level" : "below danger level";
+    st.className = "chip" + (hot ? " hot" : "");
+    if (window.renderForecastForDay) window.renderForecastForDay(i);
+    if (window.setFlowLevel) window.setFlowLevel(q / Math.max(1, R.danger), R.dates[i], q);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; playLbl.textContent = "Play"; playIco.setAttribute("d", "M4 2.5v11l9-5.5z"); } }
+  function play() {
+    stop();
+    playLbl.textContent = "Pause"; playIco.setAttribute("d", "M3 2.5h3.4v11H3zM9.6 2.5H13v11H9.6z");
+    let i = +scrub.value >= N - 1 ? 0 : +scrub.value;
+    timer = setInterval(() => { setDay(i); if (++i >= N) stop(); }, 90);
+  }
+  $("play").addEventListener("click", () => timer ? stop() : play());
+  $("btn-peak")?.addEventListener("click", () => { stop(); setDay(Math.max(0, R.dates.indexOf(R.peak_date))); });
+  scrub.addEventListener("input", () => { stop(); setDay(+scrub.value); });
+  svg.addEventListener("click", e => {
+    const rect = svg.getBoundingClientRect();
+    const xSvg = (e.clientX - rect.left) * (W / rect.width);
+    const idx = Math.round((xSvg - l) * (N - 1) / (W - l - r));
+    stop(); setDay(idx);
+  });
+  setDay(0);
+  window.replay = {setDay, goto: d => setDay(Math.max(0, R.dates.indexOf(d))), stop};
+})();
+
+/* ---------- station skill ---------- */
+(function stations() {
+  const F = D.forecast; if (!F) return;
+  $("csi-mean").textContent = F.csi_mean.toFixed(2);
+  $("csi-n").textContent = F.stations.length;
+  $("stations").innerHTML = F.stations.map((s, idx) => {
+    const beat = s.peak_MAE_m3s <= s.persistence_peak_MAE_m3s;
+    return `<li data-idx="${idx}" style="cursor:pointer" title="Click for station metrics"><span class="nm">${s.station.replace(/_/g, " ")}<small>danger ${fmt(Math.round(s.danger_level_m3s))} mÂ³/s Â· ${beat ? "beats" : "trails"} persistence</small></span><span class="meter"><i style="width:${(s.CSI * 100).toFixed(0)}%"></i></span><span class="v">${s.CSI.toFixed(3)}</span></li>`;
+  }).join("");
+  const defaultNote = `Critical success index for â€œdischarge crosses the danger level within 72 hâ€, scored on the held-out 2025â€“26 floods. Click any station row above to inspect its peak MAE vs persistence. Protocol: ${F.run.protocol}.`;
+  $("st-note").textContent = defaultNote;
+  $("stations").querySelectorAll("li").forEach(li => {
+    li.addEventListener("click", () => {
+      const s = F.stations[+li.dataset.idx];
+      $("st-note").textContent = `${s.station.replace(/_/g, " ")} â€” danger ${fmt(Math.round(s.danger_level_m3s))} mÂ³/s Â· LSTM peak MAE ${s.peak_MAE_m3s} vs persistence ${s.persistence_peak_MAE_m3s} mÂ³/s Â· CSI ${s.CSI.toFixed(3)} Â· FAR ${s.FAR.toFixed(3)}.`;
+    });
+  });
+})();
+
+/* ---------- village watch list + brief export ---------- */
+(function triage() {
+  const M = D.map; if (!M || !M.villages) return;
+  const routeFor = v => (window.routeForVillage ? window.routeForVillage(v) : null);
+
+  const gaps = M.villages
+    .filter(v => !routeFor(v))
+    .sort((a, b) => (a.dist_water_km ?? 99) - (b.dist_water_km ?? 99));
+  const riverside = M.villages
+    .filter(v => { const r = routeFor(v); return r && v.dist_water_km != null && v.dist_water_km <= 1; })
+    .sort((a, b) => (routeFor(b).walk_min - routeFor(a).walk_min) ||
+                   (a.dist_water_km - b.dist_water_km));
+
+  const rows = [
+    ...gaps.slice(0, 5).map(v => ({ v, tag: "no route", warn: true })),
+    ...riverside.slice(0, 3).map(v => ({ v, tag: "riverside", warn: false })),
+  ];
+  $("triage").innerHTML = rows.map(({ v, tag, warn }) => {
+    const r = routeFor(v);
+    const water = v.dist_water_km != null ? `${v.dist_water_km} km to water` : "distance n/a";
+    const meta = r
+      ? `${water} Â· ${fmt(r.km)} km / ${fmt(r.walk_min)} min to ${r.shelter}`
+      : `${water} Â· no mapped route`;
+    return `<li><button type="button" data-osm="${v.osm_id}">${v.name}</button><span class="meta">${meta}</span><span class="tag${warn ? " warn" : ""}">${tag}</span></li>`;
+  }).join("");
+  $("triage").querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => { if (window.focusVillage) window.focusVillage(+b.dataset.osm); });
+  });
+  $("triage-note").textContent = `${gaps.length} of ${M.villages.length} villages have no mapped route to a shelter. Ranking is exposure triage from the cleaned OSM snapshot â€” not a flood forecast.`;
+
+  window.triageBrief = rows.map(({ v, tag }) => {
+    const r = routeFor(v);
+    return { village: v.name, osm_id: v.osm_id, dist_water_km: v.dist_water_km, tag,
+             shelter: r ? r.shelter : null, route_km: r ? r.km : null, walk_min: r ? r.walk_min : null };
+  });
+
+  const download = (text, type, filename) => {
+    const blob = new Blob([text], { type });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
+  };
+
+  $("btn-print").addEventListener("click", () => window.print());
+  $("btn-export").addEventListener("click", () => {
+    const brief = {
+      generated: D.generated,
+      district: D.district ? { name: D.district.name, population: D.district.population, source: D.district.source } : null,
+      series: D.series,
+      forecast: D.forecast ? {
+        station: D.forecast.station, danger_level_m3s: D.forecast.danger,
+        latest_date: D.forecast.latest_date, csi_mean: D.forecast.csi_mean,
+        horizons: D.forecast.horizons,
+      } : null,
+      exposure: {
+        villages: M.villages.length, riverside_villages: M.riverside_villages,
+        shelters: M.shelters.length, routing: M.routing,
+      },
+      watchlist: window.triageBrief,
+    };
+    download(JSON.stringify(brief, null, 2), "application/json",
+             `varumitra-brief-${D.series ? D.series.date_max : "snapshot"}.json`);
+  });
+
+  $("btn-csv").addEventListener("click", () => {
+    const header = ["village", "osm_id", "lat", "lon", "dist_water_km", "riverside",
+                    "shelter", "route_km", "walk_min", "status"];
+    const rows = M.villages.map(v => {
+      const r = routeFor(v);
+      return {
+        village: v.name, osm_id: v.osm_id, lat: v.lat, lon: v.lon,
+        dist_water_km: v.dist_water_km ?? "",
+        riverside: v.dist_water_km != null && v.dist_water_km <= 1,
+        shelter: r ? r.shelter : "", route_km: r ? r.km : "", walk_min: r ? r.walk_min : "",
+        status: r ? "routed" : "no route",
+      };
+    });
+    const csv = [header, ...rows.map(r => header.map(h => r[h]))]
+      .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+      .join("\r\n");
+    download("\ufeff" + csv, "text/csv;charset=utf-8",
+             `varumitra-villages-${D.series ? D.series.date_max : "snapshot"}.csv`);
+  });
+})();
+
+/* ---------- segmentation ---------- */
+(function segmentation() {
+  const S = D.seg; if (!S) return;
+  const cmp = $("compare"), wipe = $("wipe");
+  const setWipe = pct => {
+    const v = Math.max(0, Math.min(100, Math.round(pct)));
+    wipe.value = v;
+    cmp.style.setProperty("--x", v + "%");
+  };
+  wipe.addEventListener("input", e => setWipe(e.target.value));
+  let dragging = false;
+  const moveAt = e => {
+    const rect = cmp.getBoundingClientRect();
+    setWipe(((e.clientX - rect.left) / rect.width) * 100);
+  };
+  cmp.style.cursor = "ew-resize";
+  cmp.addEventListener("pointerdown", e => { dragging = true; cmp.setPointerCapture(e.pointerId); moveAt(e); });
+  cmp.addEventListener("pointermove", e => { if (dragging) moveAt(e); });
+  cmp.addEventListener("pointerup", () => { dragging = false; });
+
+  $("s-iou").textContent = S.iou_water_bearing.toFixed(2);
+  $("s-mndwi").textContent = S.mndwi_water_bearing.toFixed(2);
+  $("s-split").textContent = S.split.join(" / ");
+  $("patches").innerHTML = S.per_patch.map((p, idx) =>
+    `<i data-idx="${idx}" class="${p.iou < .1 ? "low" : ""}" style="height:${Math.max(2, p.iou * 64).toFixed(0)}px;cursor:pointer" title="${p.window} ${p.date}: IoU ${p.iou.toFixed(2)}"></i>`).join("");
+  const defaultSNote = `${S.model} Â· ${S.epochs} epochs on CPU Â· ${S.data}. Click any patch bar above to inspect its date, cloud cover, and IoU.`;
+  $("s-note").textContent = defaultSNote;
+  $("patches").querySelectorAll("i").forEach(bar => {
+    bar.addEventListener("click", () => {
+      const p = S.per_patch[+bar.dataset.idx];
+      $("s-note").textContent = `Patch ${p.window} (${p.date}): IoU ${p.iou.toFixed(3)} Â· reference water ${(p.water_ref_frac * 100).toFixed(1)}% Â· cloud ${(p.cloud_frac * 100).toFixed(1)}%.`;
+    });
+  });
+})();
+
+/* ---------- qc ---------- */
+(function qc() {
+  const Q = D.qc; if (!Q) return;
+  $("qc").innerHTML = Q.map(r =>
+    `<li><span class="src">${r.source}</span><span>${r.detail}</span><span class="n">${fmt(r.count)}</span></li>`).join("");
+  $("qc-note").textContent = `Quality-control ledger from the automated cleaning run (${Q.length} checks). The cleaned table behind this page: ${fmt(D.series.rows)} station-days across ${D.series.stations} gauges, ${D.series.date_min} â†’ ${D.series.date_max}, plus ${fmt(D.roads_count.routable_ways)} routable OSM ways.`;
+})();
+
+/* ---------- offline cache (PWA) ---------- */
+(function offline() {
+  if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
+  const chip = $("offline-chip");
+  navigator.serviceWorker.register("/sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => caches.has("varumitra-v1"))
+    .then((ready) => { if (ready && chip) chip.hidden = false; })
+    .catch(() => {});
+})();
+
+/* ---------- demo autoplay (?demo=1) ---------- */
+(function demo() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("demo") !== "1") return;
+  const RP = D.replay, peakIdx = RP ? RP.dates.indexOf(RP.peak_date) : 0;
+  const hotIdx = D.forecast && D.forecast.issues
+    ? D.forecast.issues.reduce((best, i, idx) => i && (best === -1 || i.p_danger > D.forecast.issues[best].p_danger) ? idx : best, -1) : -1;
+  const scenes = [
+    [0.0, "Every monsoon, the Jiadhal and its neighbours rise. Dhemaji â€” 686,133 people on the north bank of the Brahmaputra â€” lives this every year.", null],
+    [7.0, "Everything on this page is real: NASA POWER rainfall, GloFAS river discharge, Copernicus Sentinel-2 imagery, OpenStreetMap roads, Census 2011 demographics.", null],
+    [14.0, "The map is the district itself â€” real villages, mapped rivers and roads. Red villages sit within a kilometre of open water.", "c-map"],
+    [21.0, "Replaying the June 2022 flood day by day: the gauge crosses the danger level and stays above it for weeks.", "c-replay"],
+    [28.0, "The FloodLSTM issues a 72-hour trajectory every day; here it sees the flood coming, with the probability of crossing the danger level.", "c-fc"],
+    [34.5, "Across all seven gauges the model reaches a mean CSI of {csi}", "c-stations"],
+    [40.0, "Water damage reported by voice in Hindi, Assamese or Bhojpuri becomes a structured, geo-tagged ticket â€” always flagged for human verification.", "c-voice"],
+    [46.0, "The attention U-Net turns satellite pixels into a water mask: IoU 0.73 where water exists, against 0.45 for the physics baseline.", "c-seg"],
+    [52.0, "From satellite pixels to a spoken alert in the language of the people â€” VaruMitra, the flood intelligence companion.", null],
+  ];
+  const cap = $("caption");
+  const chapter = $("chapter");
+  const cards = [...document.querySelectorAll(".card")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let idx = 0;
+  function setScene(i) {
+    const s = scenes[i];
+    cap.textContent = s[1].replace("{csi}", D.forecast ? D.forecast.csi_mean.toFixed(2) : "0.68");
+    cap.classList.add("show");
+    cards.forEach(c => c.classList.remove("lit"));
+    chapter.hidden = !s[2];
+    chapter.textContent = ["District map", "Monsoon replay", "72-hour forecast", "Forecast skill", "Voice intake", "Satellite segmentation"][i - 2] || "";
+    if (s[2]) {
+      $(s[2]).classList.add("lit");
+      if (s[2] === "c-map" && !reduce) document.querySelectorAll("#map-routes .rt").forEach((p, k) =>
+        setTimeout(() => p.setAttribute("opacity", .85), k * 55));
+      if (s[2] === "c-replay" && window.replay) { replay.stop(); replay.goto(RP.peak_date); }
+      if (s[2] === "c-fc" && hotIdx >= 0 && window.replay) { replay.stop(); replay.setDay(hotIdx); }
+      if (s[2] === "c-voice") { const b = document.querySelector('#lang-tabs button[data-code="as"]'); b && b.click(); }
+      if (s[2] === "c-seg" && !reduce) {
+        const c = $("compare"), w = $("wipe");
+        let x = 0; w.value = 0;
+        const iv = setInterval(() => { x += 4; c.style.setProperty("--x", x + "%"); w.value = x;
+          if (x >= 100) clearInterval(iv); }, 60);
+      }
+    } else { chapter.hidden = true; }
+  }
+  setScene(0);
+  const t0 = performance.now();
+  setInterval(() => {
+    const t = (performance.now() - t0) / 1000;
+    while (idx + 1 < scenes.length && t >= scenes[idx + 1][0]) setScene(++idx);
+    if (idx === scenes.length - 1 && t > scenes[idx][0] + 9) cap.classList.remove("show");
+  }, 200);
+  if (!reduce && RP) {
+    let i = 0;
+    const slow = setInterval(() => { if (i >= RP.discharge.length - 1 || idx >= 2) return clearInterval(slow);
+      replay.setDay(i++); }, 260);
+  }
+})();
+</script>
+</body>
+</html>
+
+

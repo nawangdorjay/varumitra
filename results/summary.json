@@ -1,0 +1,35 @@
+{
+  "district": "Dhemaji, Assam",
+  "segmentation": {
+    "iou_water_bearing": 0.7338,
+    "mndwi_baseline_water_bearing": 0.4501,
+    "iou_pooled_micro": 0.0823,
+    "patches": 60
+  },
+  "forecast_72h": {
+    "mae_m3s": 4.51,
+    "csi": 0.3578,
+    "pod": 0.5,
+    "far": 0.4429,
+    "threshold_m3s": 24.64
+  },
+  "routing": {
+    "requests": 200,
+    "routed": 200,
+    "unreachable": 0,
+    "network_component_nodes": 38247,
+    "elapsed_s": 4.207,
+    "target_s": 5.0,
+    "target_met": true,
+    "mean_travel_min": 26.7
+  },
+  "voice": {
+    "languages": [
+      "hi",
+      "as",
+      "bho"
+    ],
+    "damage_report_complete": true,
+    "sample_confirm": "समझ गया — पानी बढ़ रहा है, घर में पानी घुसा है, नौका चाहिए। भाषा: हिंदी · चेतावनी दर्ज: WATER_RISING, DAMAGE_HOUSE, HELP_NEEDED · टिकट VM-05852 · मानव सत्यापन आवश्यक"
+  }
+}

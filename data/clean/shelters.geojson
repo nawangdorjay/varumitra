@@ -1,0 +1,230 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.9161565,
+     27.4828896
+    ]
+   },
+   "properties": {
+    "osm_id": 1085807338,
+    "name": "Dibrugarh Kanoi Law College",
+    "amenity": "college"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.9206519,
+     27.4793203
+    ]
+   },
+   "properties": {
+    "osm_id": 1085807342,
+    "name": "Dibrugarh Church",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0790496,
+     27.7458391
+    ]
+   },
+   "properties": {
+    "osm_id": 3547012053,
+    "name": "Tako-Gítung Field",
+    "amenity": "school"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0790978,
+     27.7476123
+    ]
+   },
+   "properties": {
+    "osm_id": 3547012055,
+    "name": "J. M. S. Field",
+    "amenity": "school"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0805258,
+     27.7492435
+    ]
+   },
+   "properties": {
+    "osm_id": 3547032583,
+    "name": "Laimekuri College Field",
+    "amenity": "college"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0757085,
+     27.7499461
+    ]
+   },
+   "properties": {
+    "osm_id": 3547154858,
+    "name": "Konéng School Field",
+    "amenity": "school"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0528582,
+     27.7507432
+    ]
+   },
+   "properties": {
+    "osm_id": 3547207541,
+    "name": "Girja",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0525557,
+     27.7495972
+    ]
+   },
+   "properties": {
+    "osm_id": 3547215777,
+    "name": "L. P. School Lotta",
+    "amenity": "school"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     95.0070837,
+     27.7633863
+    ]
+   },
+   "properties": {
+    "osm_id": 3547340611,
+    "name": "SFS Church",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.9013481,
+     27.4783233
+    ]
+   },
+   "properties": {
+    "osm_id": 9141783411,
+    "name": "হনুমান মন্দির",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.9052645,
+     27.4777465
+    ]
+   },
+   "properties": {
+    "osm_id": 9141978753,
+    "name": "শ্রী শ্রী হনুমান মন্দির",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.7340622,
+     27.4569882
+    ]
+   },
+   "properties": {
+    "osm_id": 12508614046,
+    "name": "Murom Ukum",
+    "amenity": "community_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.907581,
+     27.4752974
+    ]
+   },
+   "properties": {
+    "osm_id": 13145120473,
+    "name": "siddheswari kali mandir",
+    "amenity": "place_of_worship"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.7183264,
+     27.5842717
+    ]
+   },
+   "properties": {
+    "osm_id": 13524900484,
+    "name": "Shankardev Shishu/Vidya Niketan, Silapathar",
+    "amenity": "school"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     94.3665609,
+     27.4755248
+    ]
+   },
+   "properties": {
+    "osm_id": 14100411801,
+    "name": "Tigerguri",
+    "amenity": "school"
+   }
+  }
+ ]
+}

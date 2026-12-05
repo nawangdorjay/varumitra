@@ -14,6 +14,6 @@ train:
   batch_tiles: 2
   lr: 3.0e-4
   weight_decay: 1.0e-4
-  augments: flip, vflip]
+  augments: [hflip, vflip]
 eval:
   metric: IoU on India hold-out

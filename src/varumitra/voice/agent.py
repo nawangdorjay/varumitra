@@ -1,7 +1,7 @@
 """Alert broadcasting + ASR/TTS adapter boundary for the voice agent.
 
 The adapter interface is deliberately narrow so the demo works
-offline (stub adapter) and production plugs real services (z-ai sdk
+offline (stub adapter) and production plugs real services (cloud
 TTS/ASR, or an IVR provider) without touching dialog logic.
 """
 
@@ -80,4 +80,4 @@ class TTSAdapter:
 
 def load_forecast_metrics(cfg: AppConfig) -> dict:
     path = cfg.paths.results / "forecast_metrics.json"
-    return json.loads(path.read_text()) if path.exists() else {}
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}

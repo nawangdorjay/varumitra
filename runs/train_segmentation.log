@@ -1,0 +1,33 @@
+chips: 8 (8 valid pairs)
+train events: 4, India test events: 4
+train tiles: torch.Size([42, 4, 512, 512])
+epoch 01 loss 1.2241
+epoch 02 loss 0.8755
+epoch 03 loss 0.6632
+epoch 04 loss 0.5236
+epoch 05 loss 0.5817
+epoch 06 loss 0.5321
+epoch 07 loss 0.5395
+epoch 08 loss 0.4553
+epoch 09 loss 0.4986
+epoch 10 loss 0.5267
+epoch 11 loss 0.4282
+epoch 12 loss 0.4911
+epoch 13 loss 0.4933
+epoch 14 loss 0.4608
+epoch 15 loss 0.4270
+epoch 16 loss 0.4261
+epoch 17 loss 0.4203
+epoch 18 loss 0.4554
+epoch 19 loss 0.4243
+epoch 20 loss 0.3085
+{
+  "model": "FloodUNet (ResNet18 encoder, ImageNet pretrain, 4-channel S2, dice+bce)",
+  "protocol": "train on non-India sample events, test on 4 India (Cyclone Fani, Odisha) events \u2014 India hold-out IoU",
+  "train_tiles": 42,
+  "test_tiles": 27,
+  "india_holdout_IoU": 0.0,
+  "note": "full-509-event run: huggingface-cli download isp-uv-es/WorldFloodsv2 then re-run with --full on a GPU machine",
+  "trained_at": "2026-11-28T06:06:15.448982"
+}
+checkpoint → /home/z/my-project/varumitra/runs/segmentation_unet.pt

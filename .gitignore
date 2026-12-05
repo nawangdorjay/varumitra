@@ -1,7 +1,16 @@
-# VaruMitra — keep the repo to code + docs; data and artifacts stay local
+# VaruMitra — code and cleaned data live in git; raw downloads and local artifacts do not.
+
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
 .env
-ml_data/
+
+# reproducible fetches and local model cache
 data/raw/
-.ipynb_checkpoints/
+ml_data/
+
+# local recording and submission bundles
+video/
+submission/
