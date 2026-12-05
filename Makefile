@@ -4,12 +4,13 @@
 PY ?= python
 PORT ?= 8000
 
-.PHONY: help install data clean train-forecast train-segmentation test serve demo
+.PHONY: help install data clean qc train-forecast train-segmentation test serve demo
 
 help:
 	@echo "install             install Python dependencies"
 	@echo "data                collect all raw open data"
 	@echo "clean               validate and harmonise into data/clean"
+	@echo "qc                  audit data/clean and refresh qc_report.csv"
 	@echo "train-forecast      train the 72 h LSTM"
 	@echo "train-segmentation  train the Sentinel-2 U-Net"
 	@echo "test                run the test suite"
@@ -27,7 +28,10 @@ data:
 	$(PY) -m src.collect.download_census
 
 clean:
-	$(PY) -m src.clean.clean_data --report
+	$(PY) -m src.clean.clean_data
+
+qc:
+	$(PY) -m src.clean.qc_report
 
 train-forecast:
 	$(PY) -m src.models.train_forecast

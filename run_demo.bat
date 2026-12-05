@@ -6,8 +6,8 @@ echo ============================================================
 echo   VaruMitra - Dhemaji Flood Intelligence (Real-Data Build)
 echo ============================================================
 echo.
-echo [1/4] Running automated data QC report...
-python -m src.clean.clean_data --report
+echo [1/4] Running automated data QC audit...
+python -m src.clean.qc_report
 echo.
 echo [2/4] Starting FastAPI server on http://127.0.0.1:8000 ...
 start "VaruMitra API Server" cmd /k "cd /d %~dp0 && python -m uvicorn src.serving.api:app --host 127.0.0.1 --port 8000"

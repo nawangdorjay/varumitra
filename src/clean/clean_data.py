@@ -406,14 +406,30 @@ def write_qc_report() -> None:
     print(f"\nmanifests.json updated: {manifest['outputs']}")
 
 
+def show_report() -> None:
+    """Print the last saved QC report without touching data or manifests."""
+    out = CLEAN / "qc_report.csv"
+    print("\n" + "=" * 78)
+    print("CLEANING QC REPORT - " + str(out))
+    print("=" * 78)
+    if not out.exists():
+        print("no qc_report.csv yet - run: python -m src.clean.qc_report")
+        return
+    df = pd.read_csv(out)
+    with pd.option_context("display.width", 100, "display.max_colwidth", 60):
+        print(df.to_string(index=False) if len(df) else "(empty report)")
+
+
 def main(report_only: bool = False) -> None:
-    print("VaruMitra clean_data — automated cleaning & formatting")
+    print("VaruMitra clean_data - automated cleaning & formatting")
     CLEAN.mkdir(parents=True, exist_ok=True)
-    if not report_only:
-        clean_series_family()
-        clean_osm_family()
-        clean_census_family()
-        clean_worldfloods_family()
+    if report_only:
+        show_report()
+        return
+    clean_series_family()
+    clean_osm_family()
+    clean_census_family()
+    clean_worldfloods_family()
     write_qc_report()
 
 

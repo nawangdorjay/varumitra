@@ -38,6 +38,13 @@ def test_census_dhemaji_present():
     assert 600_000 < row.iloc[0].population < 800_000   # 686 133 (2011)
 
 
+def test_qc_report_contract():
+    df = pd.read_csv(CLEAN / "qc_report.csv")
+    assert {"source", "stage", "detail", "count"} <= set(df.columns)
+    assert len(df) >= 8
+    assert (df["count"] >= 0).all()
+
+
 def test_router_meets_latency_budget():
     from src.routing.shelter_router import (
         build_graph_from_osm, load_shelters, route_village_to_shelter,

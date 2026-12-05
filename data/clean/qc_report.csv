@@ -1,1 +1,13 @@
-
+source,stage,detail,count
+series,format,"28,112 rows across 7 stations",28112
+series,range,2015-11-29 to 2026-11-26,4016
+series,validate,rain outside 0-500 mm/day: 0,0
+series,validate,discharge outside 0-100000 m3/s: 0,0
+series,missing,NaN cells in rain/discharge: 0,0
+series,unify,duplicate station-day rows: 0,0
+census,format,"640 districts; Dhemaji population 686,133",640
+villages,format,68 features with coordinates,68
+shelters,format,15 features with coordinates,15
+osm,format,"15,959 routable ways",15959
+worldfloods,format,8 chip pairs indexed,8
+worldfloods,validate,valid S2/GT pairs: 8/8,8

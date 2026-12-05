@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-05T22:42:26",
+  "run_at": "2026-12-06T03:16:22",
   "outputs": [
     "district_census.parquet",
     "qc_report.csv",
@@ -9,5 +9,5 @@
     "villages.geojson",
     "worldfloods_chips.csv"
   ],
-  "qc_rows": 0
+  "qc_rows": 12
 }

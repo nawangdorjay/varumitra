@@ -121,7 +121,8 @@ python -m src.collect.download_rainfall
 python -m src.collect.download_osm
 python -m src.collect.download_worldfloods
 python -m src.collect.download_census
-python -m src.clean.clean_data --report
+python -m src.clean.clean_data          # rebuild data/clean from raw
+python -m src.clean.qc_report           # audit clean tables + write qc_report.csv
 
 # train and evaluate (CPU-friendly defaults)
 python -m src.models.train_forecast
