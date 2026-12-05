@@ -139,7 +139,7 @@ Chrome. Tests: `python -m pytest -q`.
 | Route | Purpose |
 |---|---|
 | `GET /health` | service status, data freshness, model versions |
-| `POST /segment` | flood mask for a Sentinel-2 GeoTIFF |
+| `POST /segment` | flood mask for a Sentinel-2 GeoTIFF (needs the U-Net checkpoint; returns 503 when absent) |
 | `GET /forecast/{station}` | 72 h discharge trajectory + P(danger) |
 | `POST /route` | village → nearest safe shelter |
 | `POST /report-voice` | voice note → damage ticket |

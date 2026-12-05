@@ -6,12 +6,14 @@ the table cells (python-docx, first-run replace so formatting is preserved).
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from docx import Document
 
-TEMPL = Path("/home/z/my-project/upload/sic_templates/SIC_Action_Plan.docx")
-OUT = Path("/home/z/my-project/varumitra/deliverables/VaruMitra_Action_Plan.docx")
+REPO = Path(__file__).resolve().parents[2]
+TEMPL = Path(os.environ.get("SIC_TEMPLATES", REPO / "templates")) / "SIC_Action_Plan.docx"
+OUT = REPO / "deliverables" / "VaruMitra_Action_Plan.docx"
 
 FILLS = {
     "<Team Name>": "Team VaruMitra",

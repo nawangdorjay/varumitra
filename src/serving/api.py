@@ -25,7 +25,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -103,6 +103,22 @@ def get_forecaster():
             model.eval()
         _CACHE["lstm"] = model
     return _CACHE["lstm"]
+
+
+def get_unet():
+    if "unet" not in _CACHE:
+        import torch
+        try:
+            from src.models.unet_segmentation import FloodUNet
+        except ImportError as exc:             # torchvision missing
+            raise HTTPException(503, f"segmentation runtime unavailable: {exc}") from exc
+        model = FloodUNet(pretrained=False, in_ch=4)   # checkpoint carries the weights
+        ckpt = RUNS / "segmentation_unet.pt"
+        if ckpt.exists():
+            model.load_state_dict(torch.load(ckpt, map_location="cpu"))
+        model.eval()
+        _CACHE["unet"] = model
+    return _CACHE["unet"]
 
 
 def get_graph():
@@ -215,6 +231,49 @@ def route(req: RouteRequest):
                                    req.village_lon, flooded)
     return out | {"shelters_available": len(shelters),
                   "graph_nodes": len(graph.nodes)}
+
+
+@app.post("/segment")
+async def segment(image: UploadFile = File(...)):
+    """Flood mask for a Sentinel-2 GeoTIFF (B2, B3, B4, B8 bands).
+
+    Needs `runs/segmentation_unet.pt`. The checkpoint is not archived with
+    the submission, so this returns 503 until train_segmentation.py runs.
+    """
+    ckpt = RUNS / "segmentation_unet.pt"
+    if not ckpt.exists():
+        raise HTTPException(
+            503, "segmentation checkpoint not archived; run "
+                 "src.models.train_segmentation (metrics in results/)")
+
+    import io
+    import numpy as np
+    import torch
+    from PIL import Image
+    from rasterio.io import MemoryFile
+
+    raw = await image.read()
+    if not raw:
+        raise HTTPException(422, "empty upload")
+    try:
+        with MemoryFile(raw) as mem, mem.open() as ds:
+            arr = ds.read()
+    except Exception as exc:                       # unreadable raster
+        raise HTTPException(422, f"unreadable raster: {exc}") from exc
+    if arr.ndim != 3 or arr.shape[0] < 3:
+        raise HTTPException(422, "expected a multi-band GeoTIFF (3+ bands)")
+    bands = arr[:4] if arr.shape[0] >= 4 else np.concatenate(
+        [arr[:3], arr[-1:]], axis=0)
+    bands = np.clip(bands.astype("float32") / 10000.0, 0, 1)
+    planes = [np.asarray(Image.fromarray(b).resize((512, 512))) for b in bands]
+    x = torch.from_numpy(np.stack(planes)[None]).float()
+    with torch.no_grad():
+        prob = torch.sigmoid(get_unet()(x))[0, 0].numpy()
+    mask = (prob > 0.5).astype(np.uint8) * 255
+    buf = io.BytesIO()
+    Image.fromarray(mask).save(buf, format="PNG")
+    return Response(content=buf.getvalue(), media_type="image/png",
+                    headers={"X-Model-Version": "FloodUNet-1.0"})
 
 
 @app.post("/report-voice")

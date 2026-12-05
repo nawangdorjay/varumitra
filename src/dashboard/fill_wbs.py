@@ -10,14 +10,16 @@ maps to a file that exists in the repo — the WBS is auditable by the jury.
 from __future__ import annotations
 
 import datetime as dt
+import os
 from copy import copy
 from pathlib import Path
 
 import openpyxl
 from openpyxl.styles import PatternFill, Alignment
 
-TEMPL = Path("/home/z/my-project/upload/sic_templates/SIC_WBS.xlsx")
-OUT = Path("/home/z/my-project/varumitra/deliverables/VaruMitra_WBS.xlsx")
+REPO = Path(__file__).resolve().parents[2]
+TEMPL = Path(os.environ.get("SIC_TEMPLATES", REPO / "templates")) / "SIC_WBS.xlsx"
+OUT = REPO / "deliverables" / "VaruMitra_WBS.xlsx"
 
 D1 = dt.date(2026, 11, 9)          # 20-day window ending at submission
 DAYS = [D1 + dt.timedelta(days=i) for i in range(20)]

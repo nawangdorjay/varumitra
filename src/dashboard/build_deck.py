@@ -25,6 +25,7 @@ except explicitly marked placeholders (<Team Name>, member names).
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 
 from pptx import Presentation
@@ -32,8 +33,8 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 
 REPO = Path(__file__).resolve().parents[2]
-TEMPL = Path("/home/z/my-project/upload/sic_templates/"
-             "SIC_Presentation_Template.pptx")
+TEMPL = Path(os.environ.get("SIC_TEMPLATES", REPO / "templates")) / \
+    "SIC_Presentation_Template.pptx"
 OUT = REPO / "deliverables" / "VaruMitra_Presentation.pptx"
 FIG = REPO / "figures"
 

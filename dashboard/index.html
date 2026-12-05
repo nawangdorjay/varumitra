@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="VaruMitra â€” an offline flood situation room for Dhemaji district, Assam: 72-hour river forecasting, evacuation routing, multilingual voice alerts and satellite flood mapping.">
-<title>VaruMitra â€” Dhemaji district situation room</title>
+<meta name="description" content="VaruMitra — an offline flood situation room for Dhemaji district, Assam: 72-hour river forecasting, evacuation routing, multilingual voice alerts and satellite flood mapping.">
+<title>VaruMitra — Dhemaji district situation room</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231c6a96'/%3E%3Cpath d='M5 6l7 12 7-12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c6a96">
@@ -208,16 +208,16 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 5l8 14 8-14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <div>
         <h1>VaruMitra</h1>
-        <p class="sub">Dhemaji district situation room Â· Assam</p>
+        <p class="sub">Dhemaji district situation room · Assam</p>
       </div>
     </div>
     <ul class="facts" aria-label="District facts">
-      <li><b id="f-days">â€”</b><span>station-days of river data</span></li>
-      <li><b id="f-vill">â€”</b><span>villages</span></li>
-      <li><b id="f-shel">â€”</b><span>candidate shelters</span></li>
-      <li><b id="f-pop">â€”</b><span>residents, Census 2011</span></li>
+      <li><b id="f-days">—</b><span>station-days of river data</span></li>
+      <li><b id="f-vill">—</b><span>villages</span></li>
+      <li><b id="f-shel">—</b><span>candidate shelters</span></li>
+      <li><b id="f-pop">—</b><span>residents, Census 2011</span></li>
     </ul>
-    <p class="live"><span class="dot" aria-hidden="true"></span>data through <time id="f-date">â€”</time><span class="chip" id="offline-chip" hidden>offline ready</span></p>
+    <p class="live"><span class="dot" aria-hidden="true"></span>data through <time id="f-date">—</time><span class="chip" id="offline-chip" hidden>offline ready</span></p>
     <p class="chapter" id="chapter" hidden></p>
   </div>
 </header>
@@ -226,20 +226,20 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
   <div class="grid grid-hero">
     <article class="card" id="c-map" data-od-id="district-map">
       <h2>District map</h2>
-      <p class="lede">OpenStreetMap roads and rivers Â· toggle layers, animate water flow, or click any village/shelter</p>
+      <p class="lede">OpenStreetMap roads and rivers · toggle layers, animate water flow, or click any village/shelter</p>
       <div class="map-controls" id="map-controls" role="group" aria-label="Map layers">
         <label class="tog"><input type="checkbox" id="tog-water" checked> Water &amp; rivers</label>
         <label class="tog"><input type="checkbox" id="tog-flow" checked> Water flow</label>
         <label class="tog"><input type="checkbox" id="tog-roads" checked> Roads</label>
         <label class="tog"><input type="checkbox" id="tog-routes" checked> Evacuation routes</label>
         <label class="tog"><input type="checkbox" id="tog-villages" checked> Villages</label>
-        <label class="tog"><input type="checkbox" id="tog-riverside"> Riverside â‰¤1 km only</label>
+        <label class="tog"><input type="checkbox" id="tog-riverside"> Riverside ≤1 km only</label>
         <label class="tog"><input type="checkbox" id="tog-shelters" checked> Shelters</label>
         <button type="button" class="tog-btn" id="btn-clear-map" hidden>Clear selection</button>
       </div>
       <div class="map"><svg id="map" role="group" aria-labelledby="map-title map-desc"></svg></div>
       <div class="inspect" id="map-inspect" aria-live="polite"><span>Click any village circle or shelter square on the map to inspect its evacuation path and distance to water.</span><span class="chip" id="flow-badge">flow: normal</span></div>
-      <p class="status" id="map-status" aria-live="polite">â€”</p>
+      <p class="status" id="map-status" aria-live="polite">—</p>
       <ul class="legend" aria-label="Map legend">
         <li><i class="sw village"></i>village</li>
         <li><i class="sw riverside"></i><span id="lg-river">within 1 km of a river</span></li>
@@ -258,12 +258,12 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
             <button type="button" role="tab" data-mode="latest" aria-selected="false" id="fc-latest">Latest (2026-11-26)</button>
           </div>
         </div>
-        <p class="lede" id="fc-lede">FloodLSTM Â· issued â€”</p>
+        <p class="lede" id="fc-lede">FloodLSTM · issued —</p>
         <div class="chart"><svg id="fc" viewBox="0 0 420 190" role="img" aria-labelledby="fc-title"></svg></div>
         <div class="kpis">
-          <div class="kpi"><b id="k-p">â€”</b><span>probability of crossing danger level in 72&nbsp;h</span></div>
-          <div class="kpi"><b id="k-fp">â€”</b><span>forecast peak, mÂ³/s</span></div>
-          <div class="kpi"><b id="k-op">â€”</b><span>what the river actually did, mÂ³/s</span></div>
+          <div class="kpi"><b id="k-p">—</b><span>probability of crossing danger level in 72&nbsp;h</span></div>
+          <div class="kpi"><b id="k-fp">—</b><span>forecast peak, m³/s</span></div>
+          <div class="kpi"><b id="k-op">—</b><span>what the river actually did, m³/s</span></div>
         </div>
         <table class="tbl">
           <caption class="visually-hidden">Forecast skill by horizon on held-out data</caption>
@@ -275,22 +275,22 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
 
       <article class="card" id="c-voice" data-od-id="voice-alerts">
         <h2>Voice alerts and damage intake</h2>
-        <p class="lede">Alerts out in three languages Â· voice notes in as structured tickets</p>
+        <p class="lede">Alerts out in three languages · voice notes in as structured tickets</p>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:var(--sp-3)">
           <div class="tabs" style="margin:0" role="tablist" aria-label="Alert language" id="lang-tabs"></div>
           <button type="button" class="tog-btn" id="btn-speak">Speak alert</button>
         </div>
         <div class="alert" id="alert-panel" role="tabpanel" tabindex="0">
-          <p class="to" id="al-to">â€”</p>
-          <p id="al-text" lang="hi">â€”</p>
-          <p class="gloss" id="al-en">â€”</p>
+          <p class="to" id="al-to">—</p>
+          <p id="al-text" lang="hi">—</p>
+          <p class="gloss" id="al-en">—</p>
         </div>
         <div class="ticket">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <p class="to" style="margin:0">Voice note received</p>
             <div class="tabs" style="margin:0" id="ticket-tabs" role="tablist" aria-label="Sample voice tickets"></div>
           </div>
-          <p class="q" id="tk-quote">â€”</p>
+          <p class="q" id="tk-quote">—</p>
           <div class="tags" id="tk-tags"></div>
         </div>
       </article>
@@ -300,20 +300,20 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
   <div class="grid grid-mid">
     <article class="card" id="c-replay" data-od-id="monsoon-replay">
       <h2>Monsoon 2022 replay</h2>
-      <p class="lede">Jiadhal river at Dhemaji Â· click the chart or drag the slider to scrub Â· danger level is the 90th percentile of the station's record</p>
+      <p class="lede">Jiadhal river at Dhemaji · click the chart or drag the slider to scrub · danger level is the 90th percentile of the station's record</p>
       <div class="chart"><svg id="hydro" viewBox="0 0 800 250" role="img" aria-labelledby="hydro-title" style="cursor:crosshair"></svg></div>
       <div class="controls">
         <button class="btn" id="play" type="button"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path id="play-ico" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span id="play-lbl">Play</span></button>
         <button class="btn" id="btn-peak" type="button">Jump to peak</button>
         <label class="scrub"><span class="visually-hidden">Day of the 2022 monsoon</span><input id="scrub" type="range" min="0" max="1" step="1" value="0"></label>
-        <output class="readout" for="scrub"><b id="ro-date">â€”</b><span id="ro-q">â€”</span><span class="chip" id="ro-state">â€”</span></output>
+        <output class="readout" for="scrub"><b id="ro-date">—</b><span id="ro-q">—</span><span class="chip" id="ro-state">—</span></output>
       </div>
     </article>
 
     <article class="card" id="c-stations" data-od-id="forecast-skill">
       <h2>Forecast skill by station</h2>
-      <p class="lede">Held-out floods of 2025â€“26 Â· peak discharge error against a persistence baseline</p>
-      <p class="big" style="margin-top:var(--sp-3)"><span id="csi-mean">â€”</span><small>mean critical success index across <span id="csi-n">â€”</span> stations</small></p>
+      <p class="lede">Held-out floods of 2025–26 · peak discharge error against a persistence baseline</p>
+      <p class="big" style="margin-top:var(--sp-3)"><span id="csi-mean">—</span><small>mean critical success index across <span id="csi-n">—</span> stations</small></p>
       <ul class="stations" id="stations"></ul>
       <p class="note" id="st-note"></p>
     </article>
@@ -322,7 +322,7 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
   <div class="grid grid-low">
     <article class="card" id="c-seg" data-od-id="flood-segmentation">
       <h2>Flood water from satellite imagery</h2>
-      <p class="lede">Sentinel-2, 11 August 2022, Brahmaputra window Â· drag to reveal the model's water mask</p>
+      <p class="lede">Sentinel-2, 11 August 2022, Brahmaputra window · drag to reveal the model's water mask</p>
       <div class="compare" id="compare" style="--x:50%">
         <img src="assets/seg_input.png" alt="False-colour Sentinel-2 image of the Brahmaputra river near Dhemaji" draggable="false">
         <img class="over" src="assets/seg_pred.png" alt="The attention U-Net's predicted water mask overlaid on the same image" draggable="false">
@@ -332,9 +332,9 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
       </div>
       <label class="scrub" style="margin-top:var(--sp-2)"><span class="visually-hidden">Reveal the model's water mask</span><input id="wipe" type="range" min="0" max="100" step="1" value="50"></label>
       <div class="seg-kpis">
-        <div class="kpi"><b id="s-iou">â€”</b><span>IoU on patches that contain water</span></div>
-        <div class="kpi"><b id="s-mndwi">â€”</b><span>MNDWI physics baseline, same patches</span></div>
-        <div class="kpi"><b id="s-split">â€”</b><span>train / validation / test patches</span></div>
+        <div class="kpi"><b id="s-iou">—</b><span>IoU on patches that contain water</span></div>
+        <div class="kpi"><b id="s-mndwi">—</b><span>MNDWI physics baseline, same patches</span></div>
+        <div class="kpi"><b id="s-split">—</b><span>train / validation / test patches</span></div>
       </div>
       <div class="patches" id="patches" role="img" aria-label="IoU of each of the 12 test patches"></div>
       <p class="note" id="s-note"></p>
@@ -350,7 +350,7 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
 
       <article class="card" id="c-data" data-od-id="data-pipeline">
         <h2>Data pipeline</h2>
-        <p class="lede">Automated cleaning and quality control Â· gaps are flagged, never invented</p>
+        <p class="lede">Automated cleaning and quality control · gaps are flagged, never invented</p>
         <ul class="qc" id="qc"></ul>
         <p class="note" id="qc-note"></p>
       </article>
@@ -364,8 +364,8 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
   </div>
 
   <footer>
-    <span id="prov">â€”</span>
-    <span>Map data Â© OpenStreetMap contributors, available under the Open Database License.</span>
+    <span id="prov">—</span>
+    <span>Map data © OpenStreetMap contributors, available under the Open Database License.</span>
   </footer>
 </main>
 
@@ -377,7 +377,7 @@ footer{margin-top:var(--sp-2);font-size:var(--t-caption);color:var(--muted);lett
 const D = window.DASH || {};
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
-const fmt = n => n == null ? "â€”" : n.toLocaleString("en-IN");
+const fmt = n => n == null ? "—" : n.toLocaleString("en-IN");
 const el = (tag, attrs, parent) => {
   const n = document.createElementNS(NS, tag);
   for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -392,7 +392,7 @@ $("f-shel").textContent = D.map && fmt(D.map.shelters.length);
 $("f-pop").textContent = D.district && fmt(D.district.population);
 $("f-date").textContent = D.series && D.series.date_max;
 $("lg-river").textContent = D.map && D.map.riverside_rule || "within 1 km of a river";
-$("prov").textContent = `Every figure on this page is generated from the project's own cleaned data and model runs â€” snapshot of ${D.generated || "â€”"}.`;
+$("prov").textContent = `Every figure on this page is generated from the project's own cleaned data and model runs — snapshot of ${D.generated || "—"}.`;
 
 /* ---------- map ---------- */
 (function map() {
@@ -428,7 +428,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
                 "stroke-width": r.kind === "river" ? 2.2 : 1.1}, gFlow));
 
   // Geometry keys (x,y of the first path point) tie a route to its village
-  // even when two villages share a display name (e.g. the two KhowÄngs).
+  // even when two villages share a display name (e.g. the two Khowāngs).
   const pointKey = xy => `${Number(xy[0])},${Number(xy[1])}`;
   const routeKey = d => {
     const m = /^M(-?[\d.]+),(-?[\d.]+)/.exec(d);
@@ -544,10 +544,10 @@ $("prov").textContent = `Every figure on this page is generated from the project
     selected = {type: "village", key: pointKey(v.xy), name: v.name, route: rt || null};
     const distTxt = v.dist_water_km != null ? `${v.dist_water_km} km to water` : "distance n/a";
     const routeTxt = rt
-      ? `routed to <strong>${rt.shelter}</strong> (${rt.km} km Â· ${rt.walk_min} min walk)`
+      ? `routed to <strong>${rt.shelter}</strong> (${rt.km} km · ${rt.walk_min} min walk)`
       : "no road route recorded";
     $("map-inspect").firstElementChild.innerHTML =
-      `<strong>${v.name}</strong> Â· ${distTxt} Â· ${routeTxt}`;
+      `<strong>${v.name}</strong> · ${distTxt} · ${routeTxt}`;
     applyLayers();
   }
 
@@ -555,7 +555,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
     selected = {type: "shelter", name: s.name};
     const list = routesByShelter.get(s.name) || [];
     $("map-inspect").firstElementChild.innerHTML =
-      `<strong>${s.name}</strong> (${s.amenity || "shelter"}) Â· serves <strong>${list.length}</strong> villages`;
+      `<strong>${s.name}</strong> (${s.amenity || "shelter"}) · serves <strong>${list.length}</strong> villages`;
     applyLayers();
   }
 
@@ -600,15 +600,15 @@ $("prov").textContent = `Every figure on this page is generated from the project
     const hot = ratio >= 1.0;
     waterPolys.forEach(wp => wp.setAttribute("fill", hot ? "#7cb6d9" : "var(--water)"));
     const badge = $("flow-badge");
-    badge.textContent = `flow ${date || ""}: ${Math.round(q || 0)} mÂ³/s (${ratio.toFixed(2)}Ã— danger)`;
+    badge.textContent = `flow ${date || ""}: ${Math.round(q || 0)} m³/s (${ratio.toFixed(2)}× danger)`;
     badge.className = "chip" + (hot ? " hot" : "");
   };
 
   applyLayers();
   const R = M.routing;
   $("map-status").innerHTML = R
-    ? `<b>${R.routed}/${R.villages}</b> villages routed to their nearest shelter over the real road network in <b>${R.elapsed_s}s</b> â€” walking at 5 km/h, ${R.nodes.toLocaleString("en-IN")} road nodes.`
-    : "Road network not ingested on this machine â€” evacuation paths shown in the archived benchmark: 200/200 requests in 4.2 s.";
+    ? `<b>${R.routed}/${R.villages}</b> villages routed to their nearest shelter over the real road network in <b>${R.elapsed_s}s</b> — walking at 5 km/h, ${R.nodes.toLocaleString("en-IN")} road nodes.`
+    : "Road network not ingested on this machine — evacuation paths shown in the archived benchmark: 200/200 requests in 4.2 s.";
 })();
 
 /* ---------- forecast panel ---------- */
@@ -644,7 +644,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
                 "stroke-dasharray": "4 3", "stroke-width": 1.2}, svg);
     const dl = el("text", {x: W - r, y: Y(F.danger) - 4, "font-size": 10, fill: "var(--danger)",
                            "text-anchor": "end"}, svg);
-    dl.textContent = `danger ${fmt(F.danger)} mÂ³/s`;
+    dl.textContent = `danger ${fmt(F.danger)} m³/s`;
     for (const v of [0, maxV / 2, maxV]) {
       el("line", {x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: "var(--line)", "stroke-width": .8}, svg);
       const tx = el("text", {x: l - 5, y: Y(v) + 3.5, "font-size": 10, fill: "var(--muted)",
@@ -666,10 +666,10 @@ $("prov").textContent = `Every figure on this page is generated from the project
     }
     const cap = el("text", {x: W - r, y: Hh - 6, "font-size": 10, fill: "var(--muted)",
                             "text-anchor": "end"}, svg);
-    cap.textContent = `${hist.length}-day gauge history â†’ next 72 h`;
-    $("fc-lede").textContent = `${F.run.model} Â· issued for ${F.station} Â· data through ${dateLbl}`;
-    $("k-p").textContent = issue ? Math.round(issue.p_danger * 100) + "%" : "â€”";
-    $("k-fp").textContent = traj ? fmt(Math.round(Math.max(...traj))) : "â€”";
+    cap.textContent = `${hist.length}-day gauge history → next 72 h`;
+    $("fc-lede").textContent = `${F.run.model} · issued for ${F.station} · data through ${dateLbl}`;
+    $("k-p").textContent = issue ? Math.round(issue.p_danger * 100) + "%" : "—";
+    $("k-fp").textContent = traj ? fmt(Math.round(Math.max(...traj))) : "—";
     $("k-op").textContent = act ? fmt(Math.round(Math.max(...act))) : "no gauge data yet";
   }
 
@@ -684,8 +684,8 @@ $("prov").textContent = `Every figure on this page is generated from the project
     });
   }
   $("horizons").innerHTML = F.horizons.map(h =>
-    `<tr><td>+${h.h}</td><td>${h.mae} mÂ³/s</td><td>${h.csi.toFixed(2)}</td><td>${h.pod.toFixed(2)}</td><td>${h.far.toFixed(2)}</td></tr>`).join("");
-  $("fc-note").textContent = `${F.horizons_note}. Skill measured on the held-out 2025â€“26 floods of the Jiadhal; ${F.note || ""}`;
+    `<tr><td>+${h.h}</td><td>${h.mae} m³/s</td><td>${h.csi.toFixed(2)}</td><td>${h.pod.toFixed(2)}</td><td>${h.far.toFixed(2)}</td></tr>`).join("");
+  $("fc-note").textContent = `${F.horizons_note}. Skill measured on the held-out 2025–26 floods of the Jiadhal; ${F.note || ""}`;
   window.renderForecastForDay = drawForecast;
   drawForecast(0);
 })();
@@ -699,10 +699,10 @@ $("prov").textContent = `Every figure on this page is generated from the project
   function pick(code) {
     activeLang = code;
     const a = V.alerts[code];
-    $("al-to").textContent = `To every household in ${a.village} Â· chance-of-flood wording based on POD ${a.pod}`;
+    $("al-to").textContent = `To every household in ${a.village} · chance-of-flood wording based on POD ${a.pod}`;
     $("al-text").setAttribute("lang", code === "bho" ? "hi" : code);
     $("al-text").textContent = a.text;
-    $("al-en").textContent = `â€œ${a.en}â€${a.reviewed ? "" : " â€” draft wording, community review pending"}`;
+    $("al-en").textContent = `“${a.en}”${a.reviewed ? "" : " — draft wording, community review pending"}`;
     [...tabs.children].forEach(b => b.setAttribute("aria-selected", b.dataset.code === code));
   }
   langs.forEach(([code, label]) => {
@@ -729,7 +729,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
   function showTicket(i) {
     const tk = V.tickets[i] || V.tickets[0];
     if (!tk) return;
-    $("tk-quote").textContent = `â€œ${tk.transcript}â€`;
+    $("tk-quote").textContent = `“${tk.transcript}”`;
     $("tk-tags").innerHTML =
       `<span class="tag">${tk.language}</span>` +
       tk.intents.map(x => `<span class="tag">${x.replace(/_/g, " ").toLowerCase()}</span>`).join("") +
@@ -769,7 +769,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
   const dl = el("text", {x: X(Math.round(N * 0.64)), y: YQ(R.danger) - 6, "font-size": 11,
                          fill: "var(--danger)", "text-anchor": "middle",
                          style: "paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round"}, svg);
-  dl.textContent = `danger level ${fmt(R.danger)} mÂ³/s (Q90 of this station)`;
+  dl.textContent = `danger level ${fmt(R.danger)} m³/s (Q90 of this station)`;
   [["Jun", 0], ["Jul", 30], ["Aug", 61], ["Sep", 92], ["Oct", 122]].forEach(([m, i]) => {
     if (i < N) { const tx = el("text", {x: X(i), y: Hh - 8, "font-size": 11, fill: "var(--muted)"}, svg); tx.textContent = m; }
   });
@@ -788,7 +788,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
     markDot.setAttribute("cx", X(i)); markDot.setAttribute("cy", YQ(q));
     markDot.setAttribute("fill", hot ? "var(--danger)" : "var(--ink)");
     $("ro-date").textContent = R.dates[i];
-    $("ro-q").textContent = `${fmt(Math.round(q))} mÂ³/s Â· rain ${fmt(Math.round(R.rain[i]))} mm`;
+    $("ro-q").textContent = `${fmt(Math.round(q))} m³/s · rain ${fmt(Math.round(R.rain[i]))} mm`;
     const st = $("ro-state");
     st.textContent = hot ? "above danger level" : "below danger level";
     st.className = "chip" + (hot ? " hot" : "");
@@ -822,14 +822,14 @@ $("prov").textContent = `Every figure on this page is generated from the project
   $("csi-n").textContent = F.stations.length;
   $("stations").innerHTML = F.stations.map((s, idx) => {
     const beat = s.peak_MAE_m3s <= s.persistence_peak_MAE_m3s;
-    return `<li data-idx="${idx}" style="cursor:pointer" title="Click for station metrics"><span class="nm">${s.station.replace(/_/g, " ")}<small>danger ${fmt(Math.round(s.danger_level_m3s))} mÂ³/s Â· ${beat ? "beats" : "trails"} persistence</small></span><span class="meter"><i style="width:${(s.CSI * 100).toFixed(0)}%"></i></span><span class="v">${s.CSI.toFixed(3)}</span></li>`;
+    return `<li data-idx="${idx}" style="cursor:pointer" title="Click for station metrics"><span class="nm">${s.station.replace(/_/g, " ")}<small>danger ${fmt(Math.round(s.danger_level_m3s))} m³/s · ${beat ? "beats" : "trails"} persistence</small></span><span class="meter"><i style="width:${(s.CSI * 100).toFixed(0)}%"></i></span><span class="v">${s.CSI.toFixed(3)}</span></li>`;
   }).join("");
-  const defaultNote = `Critical success index for â€œdischarge crosses the danger level within 72 hâ€, scored on the held-out 2025â€“26 floods. Click any station row above to inspect its peak MAE vs persistence. Protocol: ${F.run.protocol}.`;
+  const defaultNote = `Critical success index for “discharge crosses the danger level within 72 h”, scored on the held-out 2025–26 floods. Click any station row above to inspect its peak MAE vs persistence. Protocol: ${F.run.protocol}.`;
   $("st-note").textContent = defaultNote;
   $("stations").querySelectorAll("li").forEach(li => {
     li.addEventListener("click", () => {
       const s = F.stations[+li.dataset.idx];
-      $("st-note").textContent = `${s.station.replace(/_/g, " ")} â€” danger ${fmt(Math.round(s.danger_level_m3s))} mÂ³/s Â· LSTM peak MAE ${s.peak_MAE_m3s} vs persistence ${s.persistence_peak_MAE_m3s} mÂ³/s Â· CSI ${s.CSI.toFixed(3)} Â· FAR ${s.FAR.toFixed(3)}.`;
+      $("st-note").textContent = `${s.station.replace(/_/g, " ")} — danger ${fmt(Math.round(s.danger_level_m3s))} m³/s · LSTM peak MAE ${s.peak_MAE_m3s} vs persistence ${s.persistence_peak_MAE_m3s} m³/s · CSI ${s.CSI.toFixed(3)} · FAR ${s.FAR.toFixed(3)}.`;
     });
   });
 })();
@@ -855,14 +855,14 @@ $("prov").textContent = `Every figure on this page is generated from the project
     const r = routeFor(v);
     const water = v.dist_water_km != null ? `${v.dist_water_km} km to water` : "distance n/a";
     const meta = r
-      ? `${water} Â· ${fmt(r.km)} km / ${fmt(r.walk_min)} min to ${r.shelter}`
-      : `${water} Â· no mapped route`;
+      ? `${water} · ${fmt(r.km)} km / ${fmt(r.walk_min)} min to ${r.shelter}`
+      : `${water} · no mapped route`;
     return `<li><button type="button" data-osm="${v.osm_id}">${v.name}</button><span class="meta">${meta}</span><span class="tag${warn ? " warn" : ""}">${tag}</span></li>`;
   }).join("");
   $("triage").querySelectorAll("button").forEach(b => {
     b.addEventListener("click", () => { if (window.focusVillage) window.focusVillage(+b.dataset.osm); });
   });
-  $("triage-note").textContent = `${gaps.length} of ${M.villages.length} villages have no mapped route to a shelter. Ranking is exposure triage from the cleaned OSM snapshot â€” not a flood forecast.`;
+  $("triage-note").textContent = `${gaps.length} of ${M.villages.length} villages have no mapped route to a shelter. Ranking is exposure triage from the cleaned OSM snapshot — not a flood forecast.`;
 
   window.triageBrief = rows.map(({ v, tag }) => {
     const r = routeFor(v);
@@ -948,12 +948,12 @@ $("prov").textContent = `Every figure on this page is generated from the project
   $("s-split").textContent = S.split.join(" / ");
   $("patches").innerHTML = S.per_patch.map((p, idx) =>
     `<i data-idx="${idx}" class="${p.iou < .1 ? "low" : ""}" style="height:${Math.max(2, p.iou * 64).toFixed(0)}px;cursor:pointer" title="${p.window} ${p.date}: IoU ${p.iou.toFixed(2)}"></i>`).join("");
-  const defaultSNote = `${S.model} Â· ${S.epochs} epochs on CPU Â· ${S.data}. Click any patch bar above to inspect its date, cloud cover, and IoU.`;
+  const defaultSNote = `${S.model} · ${S.epochs} epochs on CPU · ${S.data}. Click any patch bar above to inspect its date, cloud cover, and IoU.`;
   $("s-note").textContent = defaultSNote;
   $("patches").querySelectorAll("i").forEach(bar => {
     bar.addEventListener("click", () => {
       const p = S.per_patch[+bar.dataset.idx];
-      $("s-note").textContent = `Patch ${p.window} (${p.date}): IoU ${p.iou.toFixed(3)} Â· reference water ${(p.water_ref_frac * 100).toFixed(1)}% Â· cloud ${(p.cloud_frac * 100).toFixed(1)}%.`;
+      $("s-note").textContent = `Patch ${p.window} (${p.date}): IoU ${p.iou.toFixed(3)} · reference water ${(p.water_ref_frac * 100).toFixed(1)}% · cloud ${(p.cloud_frac * 100).toFixed(1)}%.`;
     });
   });
 })();
@@ -963,7 +963,7 @@ $("prov").textContent = `Every figure on this page is generated from the project
   const Q = D.qc; if (!Q) return;
   $("qc").innerHTML = Q.map(r =>
     `<li><span class="src">${r.source}</span><span>${r.detail}</span><span class="n">${fmt(r.count)}</span></li>`).join("");
-  $("qc-note").textContent = `Quality-control ledger from the automated cleaning run (${Q.length} checks). The cleaned table behind this page: ${fmt(D.series.rows)} station-days across ${D.series.stations} gauges, ${D.series.date_min} â†’ ${D.series.date_max}, plus ${fmt(D.roads_count.routable_ways)} routable OSM ways.`;
+  $("qc-note").textContent = `Quality-control ledger from the automated cleaning run (${Q.length} checks). The cleaned table behind this page: ${fmt(D.series.rows)} station-days across ${D.series.stations} gauges, ${D.series.date_min} → ${D.series.date_max}, plus ${fmt(D.roads_count.routable_ways)} routable OSM ways.`;
 })();
 
 /* ---------- offline cache (PWA) ---------- */
@@ -985,15 +985,15 @@ $("prov").textContent = `Every figure on this page is generated from the project
   const hotIdx = D.forecast && D.forecast.issues
     ? D.forecast.issues.reduce((best, i, idx) => i && (best === -1 || i.p_danger > D.forecast.issues[best].p_danger) ? idx : best, -1) : -1;
   const scenes = [
-    [0.0, "Every monsoon, the Jiadhal and its neighbours rise. Dhemaji â€” 686,133 people on the north bank of the Brahmaputra â€” lives this every year.", null],
+    [0.0, "Every monsoon, the Jiadhal and its neighbours rise. Dhemaji — 686,133 people on the north bank of the Brahmaputra — lives this every year.", null],
     [7.0, "Everything on this page is real: NASA POWER rainfall, GloFAS river discharge, Copernicus Sentinel-2 imagery, OpenStreetMap roads, Census 2011 demographics.", null],
-    [14.0, "The map is the district itself â€” real villages, mapped rivers and roads. Red villages sit within a kilometre of open water.", "c-map"],
+    [14.0, "The map is the district itself — real villages, mapped rivers and roads. Red villages sit within a kilometre of open water.", "c-map"],
     [21.0, "Replaying the June 2022 flood day by day: the gauge crosses the danger level and stays above it for weeks.", "c-replay"],
     [28.0, "The FloodLSTM issues a 72-hour trajectory every day; here it sees the flood coming, with the probability of crossing the danger level.", "c-fc"],
     [34.5, "Across all seven gauges the model reaches a mean CSI of {csi}", "c-stations"],
-    [40.0, "Water damage reported by voice in Hindi, Assamese or Bhojpuri becomes a structured, geo-tagged ticket â€” always flagged for human verification.", "c-voice"],
+    [40.0, "Water damage reported by voice in Hindi, Assamese or Bhojpuri becomes a structured, geo-tagged ticket — always flagged for human verification.", "c-voice"],
     [46.0, "The attention U-Net turns satellite pixels into a water mask: IoU 0.73 where water exists, against 0.45 for the physics baseline.", "c-seg"],
-    [52.0, "From satellite pixels to a spoken alert in the language of the people â€” VaruMitra, the flood intelligence companion.", null],
+    [52.0, "From satellite pixels to a spoken alert in the language of the people — VaruMitra, the flood intelligence companion.", null],
   ];
   const cap = $("caption");
   const chapter = $("chapter");

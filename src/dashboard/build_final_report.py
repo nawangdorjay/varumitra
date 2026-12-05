@@ -12,6 +12,7 @@ append the full six-section body with Heading 1/2 styles + figures + tables.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from docx import Document
@@ -20,8 +21,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
 
 REPO = Path(__file__).resolve().parents[2]
-TEMPL = Path("/home/z/my-project/upload/sic_templates/"
-             "SIC_Final_Report_Template.docx")
+TEMPL = Path(os.environ.get("SIC_TEMPLATES", REPO / "templates")) / \
+    "SIC_Final_Report_Template.docx"
 OUT = REPO / "deliverables" / "VaruMitra_Final_Report.docx"
 FIG = REPO / "figures"
 
