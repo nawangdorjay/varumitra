@@ -82,9 +82,10 @@ varumitra/
 | Segmentation (15 scenes, 60 patches) | IoU, water-bearing patches | **0.734** (MNDWI baseline 0.450) |
 | | Dice (test mean) | 0.584 |
 | | IoU, pooled micro (3.3% water) | 0.082 |
-| Forecast 24 h | CSI / FAR / MAE | **0.674** / 0.184 / 2.58 m³/s |
-| Forecast 48 h | CSI / FAR / MAE | 0.480 / 0.329 / 3.88 m³/s |
-| Forecast 72 h | CSI / FAR / MAE | 0.358 / 0.443 / 4.51 m³/s |
+| Forecast 72 h, 7 stations | mean CSI / mean FAR | **0.677** / 0.151 |
+| Forecast 24 h (Dhemaji run) | CSI / FAR / MAE | **0.674** / 0.184 / 2.58 m³/s |
+| Forecast 48 h (Dhemaji run) | CSI / FAR / MAE | 0.480 / 0.329 / 3.88 m³/s |
+| Forecast 72 h (Dhemaji run) | CSI / FAR / MAE | 0.358 / 0.443 / 4.51 m³/s |
 | Routing | 200 / 200 requests, 38,247-node graph | 4.21 s total, 26.7 min mean travel |
 | Data | 7 stations × 4,016 days | 28,112 station-days |
 | Tests | `pytest` | 4 passed, 1 skipped (router needs `data/raw`) |
@@ -157,7 +158,7 @@ Chrome. Tests: `python -m pytest -q`.
 | Claim | Status |
 |---|---|
 | 7-station discharge + rainfall series, 2015–2025 | **real** — 28,112 station-days in `data/clean` |
-| 72 h LSTM forecast | **real** — trained on the series above; CSI 0.674 / 0.480 / 0.358 |
+| 72 h LSTM forecast | **real** — 7-station mean CSI 0.677; Dhemaji run 0.674 / 0.480 / 0.358 by horizon |
 | OSM roads and shelters for Dhemaji | **real** — 15,959 routable ways, 15 shelters, 68 villages |
 | Sentinel-2 water segmentation | **real** — 15 scenes, 60 patches; water-bearing IoU 0.734 |
 | Production Assamese/Bhojpuri STT | **contract** — pipeline, fixtures and tests; production binds IndicWhisper |
