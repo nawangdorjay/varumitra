@@ -1,6 +1,7 @@
 """
 fill_wbs.py — fill the official SIC WBS workbook with the REAL VaruMitra
-plan: the tasks we actually executed, 3 members, 20-day Gantt, statuses.
+plan: the tasks we actually executed, individual project (M1/M2/M3 are
+workstreams), 20-day Gantt, statuses.
 
 Dates are anchored to the actual build window (data collection started
 2026-11-28 minus 20 working days → D1 = 2026-11-09). Every task listed here
@@ -48,18 +49,18 @@ TASKS = [
     ("6. Safe-route router", 0, 10, 13, "M3", "route_village_to_shelter()", "Done"),
     ("6.1. OSM graph + flood masking", 1, 10, 12, "M3", "src/routing/shelter_router.py", "Done"),
     ("6.2. Latency test (< 5 s)", 1, 12, 13, "M3", "tests/test_pipeline.py", "Done"),
-    ("7. Dashboard + demo video", 0, 12, 16, "M3", "demo (55 s webm)", "Done"),
+    ("7. Dashboard + demo video", 0, 12, 16, "M3", "demo video (4:28 mp4)", "Done"),
     ("7.1. Demo payload builder", 1, 12, 13, "M3", "src/dashboard/build_demo_data.py", "Done"),
-    ("7.2. Dashboard + video capture", 1, 13, 16, "M3", "video/*.webm", "Done"),
-    ("8. Documentation & deck", 0, 14, 19, "All", "5 documents + deck", "In-progress"),
+    ("7.2. Dashboard + video capture", 1, 13, 16, "M3", "video/*.mp4 + 1:36 intro", "Done"),
+    ("8. Documentation & deck", 0, 14, 19, "All", "5 documents + deck", "Done"),
     ("8.1. SRS", 1, 14, 16, "M1", "VaruMitra_SRS.docx", "Done"),
     ("8.2. Handbook", 1, 15, 17, "M3", "VaruMitra_Handbook.docx", "Done"),
     ("8.3. Action plan + WBS", 1, 14, 15, "M2", "VaruMitra_Action_Plan.docx", "Done"),
-    ("8.4. Final report (template)", 1, 16, 19, "All", "VaruMitra_Final_Report.docx", "In-progress"),
+    ("8.4. Final report (template)", 1, 16, 19, "All", "VaruMitra_Final_Report.docx", "Done"),
     ("8.5. Presentation deck", 1, 16, 18, "M3", "VaruMitra_Presentation.pptx", "Done"),
-    ("9. QA & submission", 0, 18, 19, "All", "test suite + package", "In-progress"),
+    ("9. QA & submission", 0, 18, 19, "All", "test suite + package", "Done"),
     ("9.1. Test suite green", 1, 18, 19, "M2", "pytest tests/", "Done"),
-    ("9.2. Package + submit", 1, 19, 19, "All", "deliverables/", "In-progress"),
+    ("9.2. Package + submit", 1, 19, 19, "All", "deliverables/", "Done"),
 ]
 
 
@@ -69,7 +70,15 @@ def main() -> None:
 
     # ---- header fields ---------------------------------------------------- #
     ws["C8"] = "Team VaruMitra"                       # Project Team Name
-    ws["C9"] = "VaruMitra — Flood Intelligence Companion"   # Project Topic
+    ws["C9"] = "VaruMitra — Flood Intelligence Companion for Rural India"
+    ws["C10"] = ("Individual project: M1 = models, M2 = data, M3 = product "
+                 "— all work by Nawang Dorjay.")
+
+    # ---- Gantt day headers ------------------------------------------------- #
+    for i, day in enumerate(DAYS):
+        cell = ws.cell(row=13, column=11 + i,
+                       value=dt.datetime(day.year, day.month, day.day))
+        cell.number_format = "m/d"
 
     # ---- task rows ---------------------------------------------------------- #
     # data rows start at row 14 (13 was the template example; we rewrite them)

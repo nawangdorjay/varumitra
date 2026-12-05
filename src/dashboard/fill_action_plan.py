@@ -19,7 +19,7 @@ FILLS = {
     "<Team Name>": "Team VaruMitra",
     "<A name befitting your team’s character>": "Team VaruMitra",
     "<Team leader> / <member 1>, <member 2>, …":
-        "<Team leader> / <member 1>, <member 2>  (fill your real names)",
+        "Nawang Dorjay (sole member — M1 models, M2 data, M3 product)",
     "<A deserving title for your project.>":
         "VaruMitra — Flood Intelligence Companion for Rural India",
     "<Itemize or describe in a few sentences the objective of your project.>":
@@ -56,8 +56,8 @@ FILLS = {
         "A working district prototype: segmentation IoU above the classic "
         "MNDWI baseline, 72 h forecast CSI reported per station against a "
         "persistence baseline, routing under the 5 s latency budget, and a "
-        "55 s narrated demo video — plus SRS, handbook, WBS and this action "
-        "plan for TRL 5-6 documentation.",
+        "4:28 narrated demo video (1:36 intro + 2:52 walkthrough) — plus SRS, "
+        "handbook, WBS and this action plan for TRL 5-6 documentation.",
     "<Also explain about the benefits if such outcome were to be obtained.>":
         "District officers get village-level, voice-first situation awareness "
         "hours before waters arrive; families get a routing answer instead of "
