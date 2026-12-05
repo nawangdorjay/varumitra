@@ -247,7 +247,7 @@ def main() -> None:
         "docs/ARCHITECTURE.md — the deeper design rationale.",
         "SRS — requirements traceable to the official rubric.",
         "Final Report — the evidence narrative with real numbers.",
-        "Demo video (55 s) + demo script — the story in one watch.",
+        "Demo video (4:28, with 1:36 intro) + intro script — the story in one watch.",
     ])
 
     doc.save(str(OUT))
