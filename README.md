@@ -59,6 +59,7 @@ varumitra/
 │   ├── indices/        train/val/test split files
 │   └── raw/            fetcher output (git-ignored, reproducible)
 ├── docs/               ARCHITECTURE.md, EVALUATION.md
+├── deliverables/       final report, deck, links sheet, action plan, WBS
 ├── figures/            report and deck figures generated from results
 ├── results/            final metrics per capability (JSON)
 ├── runs/               training logs, checkpoints, metrics
@@ -151,8 +152,8 @@ Chrome. Tests: `python -m pytest -q`.
 - `docs/ARCHITECTURE.md` — planes, contracts and failure modes
 - `docs/EVALUATION.md` — metrics, baselines and interpretation
 - `figures/` — the plots used in the report and deck
-- Final report, slide deck, demo video, SRS and handbook are part of the SIC submission
-  package and are not duplicated in this repository.
+- `deliverables/` — the submitted report, deck, links sheet, action plan and WBS.
+  The demo video, SRS and handbook stay in the SIC submission package because of their size.
 
 ## 8. Honesty ledger
 
